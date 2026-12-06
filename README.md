@@ -90,6 +90,8 @@ node scripts/serve-agent-demo.mjs     # 若该脚本存在；否则用任意静�
 
 前置：**Node.js 22**、**pnpm**、一个 Supabase 项目（数据库 + Auth + Storage）、一个 Upstash Redis。
 
+> 📘 完整步骤见 **[docs/QUICKSTART.md](./docs/QUICKSTART.md)**（15 分钟，只需 8 个变量）。下面是速览。
+
 ```bash
 git clone https://github.com/Luckyou-d/Meridian-CRM.git
 cd Meridian-CRM
@@ -101,15 +103,17 @@ cp .env.example .env.local
 最小必填（其余可留空，会降级而非崩溃）：
 
 ```bash
-# Supabase
+# 来自 Supabase
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
+SUPABASE_DB_URL=              # Settings → Database → URI
 
-# 本地生成（openssl rand -base64 32）
-INTERNAL_SECRET=
-CPF_ENCRYPTION_KEY=
-AI_CRED_AES_KEY=
+# 本地生成，妥善保存
+INTERNAL_SECRET=              # openssl rand -hex 32
+CPF_ENCRYPTION_KEY=           # openssl rand -base64 32
+AI_CRED_AES_KEY=              # openssl rand -base64 32
+WAHA_BYO_ENCRYPTION_KEY=      # openssl rand -base64 32
 
 # 应用地址
 NEXT_PUBLIC_APP_URL=http://localhost:3000
@@ -118,13 +122,22 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 初始化数据库并启动：
 
 ```bash
-pnpm db:migrate        # 应用迁移
+pnpm db:migrate        # 应用 supabase/baseline.sql（可重复执行）
 pnpm dev               # Web
 pnpm worker            # Agent 执行进程（另一个终端）
 pnpm dev:crons         # 本地调度（可选）
 ```
 
 打开 <http://localhost:3000/app>，登录后在组织模型配置页绑定模型凭据，选择内置 Agent 与 CRM 对象开始运行。
+
+首个账号由脚本创建（应用没有注册页）：
+
+```bash
+OWNER_EMAIL='voce@empresa.com' OWNER_PASSWORD='senha-com-12-ou-mais' \
+OWNER_ORG_NAME='Minha Empresa' pnpm exec tsx scripts/bootstrap-owner.ts
+```
+
+> 完整配置说明见 [docs/QUICKSTART.md](./docs/QUICKSTART.md) 与 [docs/SETUP.md](./docs/SETUP.md)（后者为葡语，覆盖全部 120 个变量）。
 
 > 完整配置说明见 [docs/SETUP.md](./docs/SETUP.md)（部分文档为葡语，正在逐步英文化）。
 
