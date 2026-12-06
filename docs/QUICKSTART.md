@@ -209,4 +209,4 @@ Telegram 渠道的**数据层、出站适配器、入站 webhook** 都已实现�
 
 - 完整配置（WhatsApp、飞书、Mem0/WeKnora/Langfuse、Docker 部署）：[`docs/SETUP.md`](./SETUP.md)
 - 架构与设计纪律：[`docs/architecture/`](./architecture)、[`docs/doctrine/`](./doctrine)
-- 自托管一键装：`deploy/install.sh`
+- 自托管一键装：`hostgator-setup-kit/install.sh`

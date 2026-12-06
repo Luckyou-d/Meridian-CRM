@@ -9275,13 +9275,12 @@ alter table public.channel_sessions
 alter table public.channel_sessions
   drop constraint if exists channel_sessions_provider_check;
 
+-- UM bloco só por constraint, doutrina de baseline (não duplicar drop+add por
+-- migration). Somados AQUI, em ordem de chegada: 'wacalls' (0233, chamada de
+-- voz), 'zernio_social' (0368, redes sociais) e 'telegram' (0409, primeira
+-- parte). O bloco único é o único lugar onde a última definição vale.
 alter table public.channel_sessions
   add constraint channel_sessions_provider_check
-  -- 'wacalls' (migration 0233, chamada de voz) e 'zernio_social' (migration
-  -- 0368, redes sociais nativas) somados AQUI — UM bloco só por constraint,
-  -- doutrina de baseline (não duplicar drop+add por migration).
-  -- 'telegram' (migration 0409) somado aqui pelo mesmo motivo: o bloco único é
-  -- o único lugar onde a última definição vale.
   check (provider = any (array['waha'::text, 'meta_cloud'::text, 'zernio'::text, 'wacalls'::text, 'zernio_social'::text, 'telegram'::text]));
 
 alter table public.channel_sessions

@@ -854,6 +854,11 @@ type CategoriaDeHost =
 type EntradaDeHost = { categoria: CategoriaDeHost; motivo: string };
 
 const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
+  "api.telegram.org": {
+    categoria: "FORNECEDOR",
+    motivo:
+      "endpoint do Bot API: é o destino do `sendMessage`/`sendChatAction` em `lib/channels/telegram/client.ts` e de onde o webhook do canal chega. É o destino do request, com o token da PRÓPRIA instalação — trocar pelo domínio do revendedor faria a mensagem não sair.",
+  },
   "open.feishu.cn": {
     categoria: "FORNECEDOR",
     motivo: "飞书官方 token 与 IM API 目的地；仅在真实服务端应用配置后调用，不是部署者个人域名。",

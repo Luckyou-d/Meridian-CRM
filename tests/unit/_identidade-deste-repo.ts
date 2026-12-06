@@ -46,7 +46,16 @@
  * reprova lá. Não remova essa derivação pensando que é redundante — ela é o que
  * torna a âncora não-falsificável de dentro do diff.
  */
-export const NAMESPACE_DESTE_REPO = "ghcr.io/helsome";
+export const NAMESPACE_DESTE_REPO = "ghcr.io/luckyou-d";
+
+/**
+ * O NOME do repositório. Existe porque a asserção que deriva a URL do
+ * repositório (install.sh, comecar.sh, _common.sh e os 3 Dockerfiles) cravava
+ * `AiNativeCrm` — correto para o upstream, falso para um fork que renomeia o
+ * repositório. Com o nome aqui, trocar de fork é uma linha, e a derivação
+ * continua não-falsificável de dentro de um diff que só mude o namespace.
+ */
+export const NOME_DESTE_REPO = "Meridian-CRM";
 
 /**
  * O dono de uma referência `<registry>/<dono>`.

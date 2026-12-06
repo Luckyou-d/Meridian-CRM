@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
   corridaInternaDeFork,
   DONO_DESTE_REPO,
+  NOME_DESTE_REPO,
   donoConfiavelDoRunner,
   donoDo,
   NAMESPACE_DESTE_REPO,
@@ -18,7 +19,7 @@ import {
  * ── Por que este arquivo existe ────────────────────────────────────────────
  *
  * `tests/shell/update-guard.test.sh` e `hostgator-setup-kit/test-validators.sh`
- * repetiam `ghcr.io/helsome` à mão em 31 lugares — fixtures E asserções.
+ * repetiam `ghcr.io/luckyou-d` à mão em 31 lugares — fixtures E asserções.
  * Isso amarrava a suíte a UM publicador: um fork que publica as próprias
  * imagens ficava vermelho em 4 casos sem ter quebrado nada, com a mensagem de
  * falha apontando para o valor "certo" do upstream. Derivar tudo de `IMG_NS`
@@ -142,7 +143,7 @@ const RECADO_AO_FORK =
  * `gravar_imagens` escrevia no `.env` do cliente as referências do FORK.
  *
  * A catraca não pegava por acidente de forma: ela procura a string contígua
- * `ghcr.io/helsome`, e a URL do token parte o valor em
+ * `ghcr.io/luckyou-d`, e a URL do token parte o valor em
  * `ghcr.io/token?scope=repository:helsome/`. Instrução que promete mais do
  * que o gate confere é pior que instrução nenhuma — quem a segue conclui que
  * terminou.
@@ -237,7 +238,7 @@ describe("o kit aponta para o que o CI realmente publica", () => {
     // SÓ aquele literal faria a âncora se calar contra o upstream. Derivando, o
     // mesmo commit fica vermelho AQUI, contra seis arquivos que ele não tocou.
     // Medido nos dois sentidos, com a URL fixa e com ela derivada (ver cabeçalho).
-    const repo = `https://github.com/${DONO_DESTE_REPO}/AiNativeCrm`;
+    const repo = `https://github.com/${DONO_DESTE_REPO}/${NOME_DESTE_REPO}`;
     for (const script of ["install.sh", "comecar.sh"]) {
       const texto = fs.readFileSync(path.join(RAIZ, "hostgator-setup-kit", script), "utf8");
       expect(texto).toContain(`REPO_URL="\${REPO_URL:-${repo}.git}"`);
@@ -337,7 +338,7 @@ describe("catraca: ninguém mais repete o namespace", () => {
     ".env.hostgator.example",
     // FIXTURE de comentário REAL de PR, capturada para os instrumentos de triagem.
     // O literal aparece dentro do texto que um humano escreveu num PR
-    // (`ghcr.io/helsome/pi-native-crm:1.29.0`, citado ao diagnosticar o pdf.js).
+    // (`ghcr.io/luckyou-d/pi-native-crm:1.29.0`, citado ao diagnosticar o pdf.js).
     //
     // Entra aqui e não em `excluiDir` de propósito: `PERMITIDO` casa o caminho
     // relativo EXATO, então o perdão vale para ESTE arquivo e só para ele —

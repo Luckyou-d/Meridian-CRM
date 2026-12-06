@@ -68,7 +68,7 @@ CRM 状态变化 + Run 事件 + Trace + 评测
 ├── demo/                            # 交互演示站（静态，无后端，独立部署）
 │   ├── public/                      # 演示页面
 │   └── src/worker.js                # 边缘 worker（自定义域名）
-├── deploy/                          # 自托管安装/更新/备份脚本
+├── hostgator-setup-kit/             # 自托管安装/更新/备份脚本
 ├── docs/                            # 架构、部署、威胁模型
 ├── Dockerfile*                      # web / worker / scheduler 镜像
 └── docker-compose*.yml
@@ -179,9 +179,9 @@ pnpm test:e2e         # 浏览器测试（Playwright）
 ## 自托管
 
 ```bash
-bash deploy/install.sh      # 交互式安装（Docker + Compose）
-bash deploy/update.sh       # 升级
-bash deploy/backup.sh       # 备份
+bash hostgator-setup-kit/install.sh      # 交互式安装（Docker + Compose）
+bash hostgator-setup-kit/update.sh       # 升级
+bash hostgator-setup-kit/backup.sh       # 备份
 ```
 
 镜像通过 `.env` 中的 `APP_IMAGE` / `WORKER_IMAGE` / `SCHEDULER_IMAGE` 固定版本号——不要用浮动 tag。
@@ -195,6 +195,7 @@ bash deploy/backup.sh       # 备份
 | [docs/doctrine](./docs/doctrine) | 渠道限制、打包、迁移等设计纪律 |
 | [docs/threat-model.md](./docs/threat-model.md) | 自托管攻击面 |
 | [docs/white-label.md](./docs/white-label.md) | 品牌与多租户定制 |
+| [docs/FORK-NOTES.md](./docs/FORK-NOTES.md) | 本 fork 的范围、删除了什么、已知测试缺口 |
 
 ## 许可与致谢
 
