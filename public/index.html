@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Meridian CRM｜跨境客户经营静态交互演示站 — 面向跨境出海与储能 3C 行业，覆盖会话收件箱、Agent-CRM 工作台、客户记忆闭环与销售漏斗。" />
+  <title>Meridian CRM｜跨境客户经营 · 静态演示工作台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 216 216'%3E%3Crect width='216' height='216' rx='48' fill='%23c2410c'/%3E%3Cpath d='M52 164V60l56 56 56-56v104' fill='none' stroke='%23fff7ed' stroke-width='22' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='108' cy='116' r='12' fill='%23fdba74'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="followups/followups.429e5d7b2d20.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <script src="data.js"></script>
+  <script src="followups-state.js"></script>
+  <script src="views.js"></script>
+  <script src="app.js"></script>
+  <script src="welcome.js"></script>
+  <script>
+    /* Names and the publish ink are applied as the nodes appear, without
+       waiting for the module. A cached stylesheet cannot hide the label. */
+    (function () {
+      function textOf(el) {
+        return (el.innerText || "").replace(/\s+/g, " ").trim();
+      }
+      function paint(el) {
+        if (!el || el.nodeType !== 1 || !el.matches) return;
+        if (el.matches("[data-testid^='palette-add-']")) {
+          var label = textOf(el);
+          if (label) el.setAttribute("aria-label", label);
+        }
+        if (el.matches("button.bg-accent, button.text-accent-foreground")) {
+          var fg = getComputedStyle(document.documentElement).getPropertyValue("--color-accent-fg").trim() || "#ffffff";
+          el.style.setProperty("color", fg, "important");
+          el.style.setProperty("-webkit-text-fill-color", fg, "important");
+        }
+        var nested = el.querySelectorAll
+          ? el.querySelectorAll("[data-testid^='palette-add-'], button.bg-accent, button.text-accent-foreground")
+          : [];
+        for (var i = 0; i < nested.length; i++) paint(nested[i]);
+      }
+      new MutationObserver(function (records) {
+        for (var i = 0; i < records.length; i++) {
+          var added = records[i].addedNodes;
+          for (var j = 0; j < added.length; j++) paint(added[j]);
+        }
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
+  <script type="module" src="followups/followups.d84bc7f1c128.js"></script>
+</body>
+</html>

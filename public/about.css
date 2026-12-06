@@ -1,0 +1,229 @@
+/* Meridian CRM project intro — tokens aligned with the demo workbench */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --elevated: #f1f2f4;
+  --text: #1d1d1f;
+  --text-muted: #6e6e73;
+  --border: #e5e7eb;
+  --accent: #c2410c;
+  --accent-fg: #ffffff;
+  --brand: #c2410c;
+  --brand-ink: #171513;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --radius: 16px;
+}
+[data-theme="dark"] {
+  --bg: #111113;
+  --surface: #18181b;
+  --elevated: #222226;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --border: #27272a;
+  --accent: #fb923c;
+  --accent-fg: #1f1206;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--brand-ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+.btn.ghost { background: transparent; }
+.hero { padding: 56px 0 28px; }
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.hero h1 {
+  margin: 12px 0 10px;
+  font-size: clamp(32px, 5vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.lead { font-size: 17px; color: var(--text-muted); max-width: 46em; margin: 0; }
+.note {
+  margin: 20px 0 0;
+  padding: 12px 14px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+section { padding: 28px 0; }
+section h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+section p { margin: 0 0 12px; color: var(--text); }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.card h3 { margin: 0 0 8px; font-size: 16px; letter-spacing: -0.01em; }
+.card p { margin: 0; font-size: 14px; color: var(--text-muted); }
+.list { display: flex; flex-direction: column; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.list strong { display: block; margin-bottom: 4px; }
+.list span { color: var(--text-muted); font-size: 14px; }
+.cta {
+  margin: 12px 0 48px;
+  padding: 28px;
+  background: var(--brand-ink);
+  color: #f6efe9;
+  border-radius: 20px;
+}
+.cta h2 { color: #fff; margin-bottom: 8px; }
+.cta p { color: rgba(246, 239, 233, 0.78); margin-bottom: 18px; }
+.diagram-box {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.diagram-box svg {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+}
+:root {
+  --am-bg: var(--surface);
+  --am-canvas: var(--bg);
+  --am-elev: var(--elevated);
+  --am-text: var(--text);
+  --am-muted: var(--text-muted);
+  --am-border: var(--border);
+  --am-border-strong: #c8cbd0;
+  --am-brand: #c2410c;
+  --am-brand-soft: rgba(194, 65, 12, 0.12);
+  --am-brand-ring: rgba(194, 65, 12, 0.4);
+  --am-info: #3f6382;
+  --am-info-soft: rgba(80, 110, 138, 0.11);
+  --am-ok: #3e6b44;
+  --am-ok-soft: rgba(94, 139, 98, 0.12);
+  --am-warn: #945c1b;
+  --am-warn-soft: rgba(156, 99, 33, 0.13);
+  --am-err: #9c3827;
+  --am-err-soft: rgba(169, 68, 49, 0.12);
+  --am-node-fill: #ffffff;
+  --am-plane-fill: #f9fafb;
+  --am-line: #9ca3af;
+}
+[data-theme="dark"] {
+  --am-border-strong: #3f3f46;
+  --am-brand: #fb923c;
+  --am-brand-soft: rgba(251, 146, 60, 0.16);
+  --am-brand-ring: rgba(251, 146, 60, 0.5);
+  --am-info: #93b8d9;
+  --am-info-soft: rgba(80, 110, 138, 0.24);
+  --am-ok: #93c497;
+  --am-ok-soft: rgba(94, 139, 98, 0.22);
+  --am-warn: #e5ad68;
+  --am-warn-soft: rgba(156, 99, 33, 0.24);
+  --am-err: #f09584;
+  --am-err-soft: rgba(169, 68, 49, 0.24);
+  --am-node-fill: #1e1e22;
+  --am-plane-fill: #141417;
+  --am-line: #71717a;
+}
+.cta .btn { background: #fff; color: var(--brand-ink); border-color: #fff; }
+.cta .btn.ghost { background: transparent; color: #f6efe9; border-color: rgba(246,239,233,0.28); }
+.cta-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+footer {
+  padding: 0 0 48px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+@media (max-width: 720px) {
+  .cards { grid-template-columns: 1fr; }
+  .hero { padding-top: 36px; }
+  .nav-inner { padding: 12px 16px; }
+  .wrap { padding: 0 16px; }
+}
