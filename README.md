@@ -1,0 +1,181 @@
+<div align="center">
+
+# Meridian CRM
+
+**面向跨境客户经营的 AI-native CRM —— 把渠道差异收敛为能力契约，让 Agent 在受控范围内读取事实、分析商机、产出带来源的报告。**
+
+[▶ 在线演示](https://meridian.harveydu.top) · [架构](#架构) · [快速开始](#快速开始) · [接入新渠道](#接入新渠道) · [文档](./docs)
+
+</div>
+
+---
+
+## 它是什么
+
+跨境销售的客户不只在 WhatsApp 里：不同地区的客户分散在多个即时通讯渠道，而各渠道的消息窗口规则、模板审批、封禁风险与身份标识完全不同——同一套发送策略在一个渠道合规，在另一个渠道就会被拒或被限流。
+
+Meridian CRM 以 CRM 保存客户与商机事实，把渠道差异收敛成一份**渠道能力契约**，让上层的 Agent 循环与发送护栏只问「这个渠道允许什么」，不问「这是哪个渠道」。Agent 在选定范围内读取已确认记忆与产品依据、协作分析商机，产出带来源与缺失项的报告；执行轨迹与分层评测沉淀为可回归的失败样本，为资料、工具与流程的人工修正提供依据。
+
+> `demo/` 是无后端的交互演示（静态站，已部署）；仓库根目录是真实系统，包含数据库、执行内核、工具端口与测试。
+
+**核心能力**
+
+- **Agent 工作台**：以客户/商机为入口发起任务，在同一时间线上查看上下文、工具调用、审批与 CRM 的实际变化，刷新后仍可续读。
+- **受控执行**：工具按效果分类（只读 / 可逆写入 / 客户外发 / 不可逆），读写经过工具端口，权限与组织作用域贯穿执行。
+- **持久任务**：模型一次返回不等于任务完成。执行拆为模型循环、业务治理与持久 Worker，分别承担推理、授权与队列租约/恢复。
+- **知识与记忆分层**：客户确认事实以 SQL 为权威，外部记忆服务只参与可选排序；公司知识检索绑定实际观察的来源版本。
+- **评测回归**：确定性检查 + 独立语义 Judge，旧评审须匹配运行材料与评测版本才可复用。
+
+## 架构
+
+```
+自然语言任务 + CRM 对象
+          │
+          ▼
+上下文构建：CRM · 知识 · 记忆 · Skills · 历史 Run
+          │
+          ▼
+Agent 执行内核  ◄────────────  工具结果 / 人工确认
+          │                            ▲
+          ▼                            │
+业务 Harness：作用域 · 效果分类 · 审批 · 预算 · 恢复
+          │
+          ▼
+工具端口（MCP）─────► 业务操作 ─────► Observation
+          │
+          ▼
+CRM 状态变化 + Run 事件 + Trace + 评测
+```
+
+| 层 | 位置 | 职责 |
+|---|---|---|
+| 应用层 | `app/`、`components/` | Next.js App Router：界面 + Route Handlers |
+| 执行内核 | `lib/agent-runtime/`、`lib/agent-engine/` | 模型与工具循环、业务 Harness、护栏链 |
+| 工具端口 | `lib/mcp/` | MCP 工具契约、Schema、授权与审计 |
+| 数据层 | `supabase/` | Postgres + RLS，多租户隔离；`baseline.sql` 可重复安装 |
+| 渠道层 | `lib/channels/` | 渠道能力矩阵与 adapter，收敛渠道差异 |
+| 异步执行 | `workers/`、`scripts/` | 队列消费、cron、持久任务 |
+
+更详细的设计说明见 [docs/architecture](./docs/architecture)、[docs/doctrine](./docs/doctrine)、[docs/threat-model.md](./docs/threat-model.md)。
+
+## 仓库结构
+
+```
+.
+├── app/ components/ lib/ workers/   # 完整系统（Next.js + Agent 运行时 + Worker）
+├── supabase/                        # 数据库迁移与可重复安装的 baseline.sql
+├── tests/                           # 单元测试 + 数据库不变量（RLS/契约一致性）
+├── demo/                            # 交互演示站（静态，无后端，独立部署）
+│   ├── public/                      # 演示页面
+│   └── src/worker.js                # 边缘 worker（自定义域名）
+├── deploy/                          # 自托管安装/更新/备份脚本
+├── docs/                            # 架构、部署、威胁模型
+├── Dockerfile*                      # web / worker / scheduler 镜像
+└── docker-compose*.yml
+```
+
+> `demo/` 与根目录是两套独立产物：`demo/` 只读 fixtures 与录制，不调用真实模型；根目录系统才连数据库与模型。
+
+## 快速开始
+
+### 零配置：看演示
+
+直接打开 [在线演示](https://meridian.harveydu.top)，或本地起静态站：
+
+```bash
+node scripts/serve-agent-demo.mjs     # 若该脚本存在；否则用任意静态服务器指向 demo/public
+```
+
+### 本地跑起真实系统
+
+前置：**Node.js 22**、**pnpm**、一个 Supabase 项目（数据库 + Auth + Storage）、一个 Upstash Redis。
+
+```bash
+git clone https://github.com/Luckyou-d/Meridian-CRM.git
+cd Meridian-CRM
+nvm use 22
+pnpm install --frozen-lockfile
+cp .env.example .env.local
+```
+
+最小必填（其余可留空，会降级而非崩溃）：
+
+```bash
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+
+# 本地生成（openssl rand -base64 32）
+INTERNAL_SECRET=
+CPF_ENCRYPTION_KEY=
+AI_CRED_AES_KEY=
+
+# 应用地址
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+初始化数据库并启动：
+
+```bash
+pnpm db:migrate        # 应用迁移
+pnpm dev               # Web
+pnpm worker            # Agent 执行进程（另一个终端）
+pnpm dev:crons         # 本地调度（可选）
+```
+
+打开 <http://localhost:3000/app>，登录后在组织模型配置页绑定模型凭据，选择内置 Agent 与 CRM 对象开始运行。
+
+> 完整配置说明见 [docs/SETUP.md](./docs/SETUP.md)（部分文档为葡语，正在逐步英文化）。
+
+## 接入新渠道
+
+新增一个渠道不是「加一个 if」，而是同时补齐四处契约——漏掉任何一处，编译和单测都不会报错，但线上会静默失败：
+
+| # | 位置 | 改什么 | 漏掉的后果 |
+|---|---|---|---|
+| 1 | `lib/channels/types.ts` | 在 provider 联合类型中加入新渠道 | 类型层面不存在该渠道 |
+| 2 | `lib/channels/capabilities.ts` | 补一行能力声明（窗口、模板、封禁风险、身份标识…） | 编译器会拒绝（`Record` 是穷尽的） |
+| 3 | `supabase/migrations/` | 扩充 `channel_sessions` 与 `conversations.channel` 的 CHECK | Webhook 永久重投失败（23514） |
+| 4 | `lib/channels/<name>/` + webhook 路由 | 验签（fail-closed）、幂等键、adapter | 重投产生重复会话 |
+
+`tests/invariants/canal-da-conversa-banco-x-catalogo.test.ts` 会把数据库约束与运行时渠道目录比对——第 3 步漏了，它会红。
+
+## 测试
+
+```bash
+pnpm typecheck        # TypeScript
+pnpm lint             # ESLint
+pnpm test:unit        # 单元测试
+pnpm test:shell       # 结构守卫
+pnpm test:db          # 数据库不变量 + RLS 隔离（需要 Docker）
+pnpm test:e2e         # 浏览器测试（Playwright）
+```
+
+`pnpm test:db` 会起一个临时 Postgres，把 `supabase/baseline.sql` 跑两遍（install + update）以证明幂等，再跑不变量套件。
+
+## 自托管
+
+```bash
+bash deploy/install.sh      # 交互式安装（Docker + Compose）
+bash deploy/update.sh       # 升级
+bash deploy/backup.sh       # 备份
+```
+
+镜像通过 `.env` 中的 `APP_IMAGE` / `WORKER_IMAGE` / `SCHEDULER_IMAGE` 固定版本号——不要用浮动 tag。
+
+## 文档
+
+| 文档 | 内容 |
+|---|---|
+| [docs/SETUP.md](./docs/SETUP.md) | 逐项配置说明 |
+| [docs/architecture](./docs/architecture) | 分层与请求流程 |
+| [docs/doctrine](./docs/doctrine) | 渠道限制、打包、迁移等设计纪律 |
+| [docs/threat-model.md](./docs/threat-model.md) | 自托管攻击面 |
+| [docs/white-label.md](./docs/white-label.md) | 品牌与多租户定制 |
+
+## 许可与致谢
+
+本项目以 MIT 许可发布，见 [LICENSE](./LICENSE)。
+
+内核基于 [Pi Native CRM](https://github.com/helsome/AiNativeCrm)（MIT，© 2026 Rafael Melgaço）二次开发，保留原版权声明；本仓库的增量与改动见 git 历史。

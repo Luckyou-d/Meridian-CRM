@@ -1,5 +1,5 @@
 {
-  "outputDirectory": "public",
+  "outputDirectory": "demo/public",
   "cleanUrls": true,
   "rewrites": [
     { "source": "/mobile", "destination": "/mobile.html" },

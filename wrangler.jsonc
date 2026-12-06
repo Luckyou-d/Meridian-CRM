@@ -1,10 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "meridian-demo",
-  "main": "src/worker.js",
+  "main": "demo/src/worker.js",
   "compatibility_date": "2025-01-01",
   "assets": {
-    "directory": "./public",
+    "directory": "./demo/public",
     "binding": "ASSETS"
   },
   "workers_dev": true,
