@@ -44,6 +44,9 @@ const FONTE: Record<ProviderDeMensagem, FonteDeTemplates | null> = {
   meta_cloud: "oficial",
   zernio: "parceiro",
   zernio_social: null,
+  // Bot API não tem definição aprovada: não há nada para listar, e um seletor
+  // ali ofereceria solução para um problema que este canal não tem.
+  telegram: null,
 };
 
 /** `null` quando este canal não trabalha com definições aprovadas. */

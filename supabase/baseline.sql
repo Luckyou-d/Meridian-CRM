@@ -9267,6 +9267,11 @@ alter table public.channel_sessions
   add column if not exists wacalls_jid text,
   add column if not exists wacalls_paired_at timestamptz;
 
+-- telegram (migration 0409) — coluna do sexto provider, precisa existir antes
+-- das constraints abaixo referenciá-la.
+alter table public.channel_sessions
+  add column if not exists telegram_bot_id text;
+
 alter table public.channel_sessions
   drop constraint if exists channel_sessions_provider_check;
 
@@ -9275,7 +9280,9 @@ alter table public.channel_sessions
   -- 'wacalls' (migration 0233, chamada de voz) e 'zernio_social' (migration
   -- 0368, redes sociais nativas) somados AQUI — UM bloco só por constraint,
   -- doutrina de baseline (não duplicar drop+add por migration).
-  check (provider = any (array['waha'::text, 'meta_cloud'::text, 'zernio'::text, 'wacalls'::text, 'zernio_social'::text]));
+  -- 'telegram' (migration 0409) somado aqui pelo mesmo motivo: o bloco único é
+  -- o único lugar onde a última definição vale.
+  check (provider = any (array['waha'::text, 'meta_cloud'::text, 'zernio'::text, 'wacalls'::text, 'zernio_social'::text, 'telegram'::text]));
 
 alter table public.channel_sessions
   drop constraint if exists channel_sessions_provider_ref_check;
@@ -9287,7 +9294,10 @@ alter table public.channel_sessions
     -- 'zernio_social' (migration 0368) endereça pelo MESMO `zernio_account_id`:
     -- é o mesmo intermediário, com outra superfície de canal.
     (provider in ('zernio', 'zernio_social') and zernio_account_id is not null) or
-    (provider = 'wacalls'    and wacalls_session_id    is not null)
+    (provider = 'wacalls'    and wacalls_session_id    is not null) or
+    -- 'telegram' (migration 0409) endereça pelo id do NOSSO bot: não há
+    -- intermediário cujo id pudesse ser reaproveitado.
+    (provider = 'telegram'   and telegram_bot_id       is not null)
   );
 
 comment on column public.channel_sessions.zernio_account_id is
@@ -34578,7 +34588,7 @@ comment on column public.contacts.social_identity is
 -- primeira conexão de rede social.
 alter table public.conversations drop constraint if exists conversations_channel_check;
 alter table public.conversations add constraint conversations_channel_check
-  check (channel in ('whatsapp', 'instagram', 'facebook'));
+  check (channel in ('whatsapp', 'instagram', 'facebook', 'telegram'));
 
 
 -- APÊNDICE 20260921030100_0369_prospeccao_nativa.sql
@@ -35249,6 +35259,7 @@ notify pgrst, 'reload schema';
 -- Este comentário fica no lugar do bloco porque foi exatamente aqui que a
 -- versão anterior deste PR o pôs, e a cerca reprovou (`2x` cada constraint).
 -- Quem vier somar o quinto provider: some no bloco de cima, não aqui.
+-- (O sexto — 'telegram', migration 0409 — foi somado lá, seguindo esta regra.)
 
 
 

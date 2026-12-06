@@ -141,6 +141,15 @@ pnpm dev:crons         # 本地调度（可选）
 
 `tests/invariants/canal-da-conversa-banco-x-catalogo.test.ts` 会把数据库约束与运行时渠道目录比对——第 3 步漏了，它会红。
 
+### Telegram 是这条路径的活样本
+
+本仓库的 `telegram` 渠道（Bot API，非第三方中转）就是按上面四处补齐的，可以当作模板读：
+
+- **编译器替你数契约面**：只往 `ChannelProvider` 加一个成员，`tsc` 会一次性报出 **6 处**必须表态的位置（能力矩阵、provider 分类、adapter 注册表、模板来源、两个既有测试）。这不是噪音，是「漏一处就静默失败」的清单。
+- **同一个名字不能对应两种传输**：`telegram` 原本还挂在合作方网络目录里（`inbox: false`）。它变成第一方渠道后，那条目录项被移除——否则合作方写进 `conversations.channel` 的 `telegram` 会被路由到 Bot API 的 adapter，用对方不认识的 chat id 发送。
+- **验签不可类比**：WAHA 用 HMAC-SHA512 签名体，Telegram 用 `X-Telegram-Bot-Api-Secret-Token` 头。把「验签」抽象成一种做法，换来的是假的安全。
+- **身份是不透明的**：chat id 存 `contacts.social_identity`，**不**并入电话号码——否则电话索引与去重会被不同渠道的标识互相污染。
+
 ## 测试
 
 ```bash

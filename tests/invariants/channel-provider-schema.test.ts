@@ -109,9 +109,12 @@ describe("0087 · o canal da sessão chega ao clone", () => {
   });
 
   it("provider fora do vocabulário é RECUSADO", () => {
+    // `signal` e não `telegram`: a migration 0409 somou `telegram` ao CHECK, e
+    // um caso que usa um provider EXISTENTE para provar que o desconhecido é
+    // recusado passaria a afirmar o contrário do que existe para provar.
     const org = novaOrg(`inv-0087-c-${Date.now()}`);
     const msg = erroDe(() =>
-      insertSession(org, { provider: `'telegram'`, waha_session_name: `'s-c'` }),
+      insertSession(org, { provider: `'signal'`, waha_session_name: `'s-c'` }),
     );
     expect(msg).toMatch(/channel_sessions_provider_check/);
   });

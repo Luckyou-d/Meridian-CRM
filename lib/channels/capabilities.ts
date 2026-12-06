@@ -86,6 +86,30 @@ export const CHANNEL_CAPABILITIES: Record<ProviderDeMensagem, ChannelCapabilitie
     groups: "limited",
     costPerMessage: true,
   },
+  // Bot API do Telegram. É o primeiro canal do repo que não é WhatsApp nem
+  // intermediado por um BSP, e por isso o primeiro cuja linha da matriz não se
+  // parece com nenhuma das outras: sem janela de 24h, sem definição aprovada,
+  // sem risco de banimento — e ainda assim com limite de taxa.
+  telegram: {
+    // Não existe janela: o bot manda texto quando quiser, para sempre.
+    freeformOutsideWindow: true,
+    // Não existe definição aprovada a listar. `canManageTemplates` é false pelo
+    // mesmo motivo, e não porque a API não deixe criar algo parecido.
+    requiresTemplates: false,
+    canManageTemplates: false,
+    // Não há banimento por volume/padrão. O que existe é 429 com `retry_after`,
+    // que o adapter devolve a quem envia em vez de virar throttle preventivo.
+    banRisk: false,
+    // Limite documentado: ~1 mensagem por segundo no MESMO chat. É da
+    // plataforma, não uma escolha nossa, então mora aqui e não em configuração.
+    minIntervalMs: 1000,
+    // `sendVoice` exige ogg/opus e NÃO converte — mesma restrição do canal
+    // oficial, e o motivo de ser `opus-only` e não `server-convert`.
+    voiceNote: "opus-only",
+    groups: "full",
+    // Bot API é gratuita. Se um dia houver custo, é aqui que ele aparece.
+    costPerMessage: false,
+  },
 };
 
 /**
@@ -110,6 +134,8 @@ export const CHANNEL_PROVIDER_SOCIAL: ChannelProvider = "zernio_social";
 export const CHANNEL_PROVIDER_ZERNIO: ChannelProvider = "zernio";
 /** Chamada de voz WhatsApp (spec 18). Não transporta mensagem — ver abaixo. */
 export const CHANNEL_PROVIDER_WACALLS: ChannelProvider = "wacalls";
+/** Bot API do Telegram — primeira parte de canal, sem intermediário. */
+export const CHANNEL_PROVIDER_TELEGRAM: ChannelProvider = "telegram";
 
 /**
  * Os providers por onde MENSAGEM entra e sai — a única lista que responde
@@ -131,6 +157,7 @@ export const PROVIDERS_DE_MENSAGEM = [
   "meta_cloud",
   "zernio",
   "zernio_social",
+  "telegram",
 ] as const satisfies readonly ProviderDeMensagem[];
 
 /**

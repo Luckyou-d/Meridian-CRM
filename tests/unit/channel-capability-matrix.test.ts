@@ -17,7 +17,7 @@ import {
   type ProviderDeMensagem,
 } from "@/lib/channels/capabilities";
 
-const PROVIDERS = ["waha", "meta_cloud", "zernio", "zernio_social"] as const satisfies readonly ProviderDeMensagem[];
+const PROVIDERS = ["waha", "meta_cloud", "zernio", "zernio_social", "telegram"] as const satisfies readonly ProviderDeMensagem[];
 
 /**
  * Esquecer um provider aqui passa a ser erro de COMPILAÇÃO.
@@ -59,7 +59,11 @@ describe("matriz capability × provider é exaustiva", () => {
   });
 
   it("resolução é fail-closed — provider desconhecido lança", () => {
-    expect(() => capabilitiesOf("telegram" as ChannelProvider)).toThrow(/unknown_channel_provider/);
+    // `signal` e não `telegram`: o Telegram virou canal de verdade, e usar um
+    // canal existente como exemplo de "desconhecido" faria este caso afirmar o
+    // contrário do que ele existe para provar. O provider de teste precisa ser
+    // um que NUNCA exista neste repo.
+    expect(() => capabilitiesOf("signal" as ChannelProvider)).toThrow(/unknown_channel_provider/);
   });
 
   it("chamada de voz não responde a pergunta de canal de mensagem", () => {
@@ -72,8 +76,9 @@ describe("matriz capability × provider é exaustiva", () => {
     expect(transportaMensagem("wacalls")).toBe(false);
     for (const p of PROVIDERS) expect(transportaMensagem(p)).toBe(true);
     // Provider mais novo que este código (clone que atualizou o schema antes da
-    // imagem) também não serve para mandar recado.
-    expect(transportaMensagem("telegram")).toBe(false);
+    // imagem) também não serve para mandar recado. `signal` é o exemplo: um
+    // canal que este repo não implementa hoje.
+    expect(transportaMensagem("signal")).toBe(false);
     expect(transportaMensagem(null)).toBe(false);
   });
 

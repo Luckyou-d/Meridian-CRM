@@ -40,7 +40,15 @@ import { SOCIAL_NETWORKS } from "./social/catalog";
  * única parte escrita à mão.
  */
 export const CANAIS_DE_CONVERSA = [
+  // Os canais de PRIMEIRA PARTE ficam escritos à mão de propósito: eles não
+  // passam pelo intermediário, então não têm entrada em `SOCIAL_NETWORKS`.
+  //
+  // Eram UM até a migration 0409; `telegram` é o segundo. Continua NÃO sendo
+  // uma terceira lista: o que vem do catálogo do parceiro segue DERIVADO, e o
+  // invariante `canal-da-conversa-banco-x-catalogo` compara este array com o
+  // CHECK real do Postgres — então a exceção nova não escapa sem a migration.
   "whatsapp",
+  "telegram",
   ...SOCIAL_NETWORKS.filter((rede) => rede.inbox).map((rede) => rede.id),
 ] as const satisfies readonly string[];
 

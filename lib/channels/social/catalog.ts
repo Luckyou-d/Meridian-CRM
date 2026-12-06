@@ -11,7 +11,15 @@ export const SOCIAL_NETWORKS = [
   { id: "pinterest", label: "Pinterest", inbox: false },
   { id: "bluesky", label: "Bluesky", inbox: false },
   { id: "googlebusiness", label: "Google Business", inbox: false },
-  { id: "telegram", label: "Telegram", inbox: false },
+  // `telegram` NÃO está aqui de propósito (migration 0409). Ele virou canal de
+  // PRIMEIRA PARTE, servido pelo Bot API, e o identificador `telegram` em
+  // `conversations.channel` passou a significar ESSE transporte.
+  //
+  // Manter a entrada do parceiro com o mesmo id não seria redundância inofensiva:
+  // `lib/channels/zernio/ingest.ts` grava a plataforma CRUA na coluna, então uma
+  // thread do parceiro chamada `telegram` cairia no adapter do Bot API, que
+  // endereçaria por um chat_id que o Telegram não conhece. O erro apareceria
+  // como "mensagem enviada" no CRM e nada no celular do cliente.
   { id: "snapchat", label: "Snapchat", inbox: false },
   { id: "discord", label: "Discord", inbox: false },
   { id: "slack", label: "Slack", inbox: false },
