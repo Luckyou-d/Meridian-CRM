@@ -150,7 +150,10 @@ describe("Telegram no registro do seam", () => {
     // O limite de taxa é da plataforma, não escolha nossa.
     expect(caps.minIntervalMs).toBe(1000);
     expect(caps.voiceNote).toBe("opus-only");
-    expect(caps.groups).toBe("full");
+    // `limited` e não `full`: a plataforma suporta grupo, a nossa ingestão
+    // ainda não — e a matriz descreve o que o produto faz, não o que a API
+    // aceita. Declarar `full` faria a tela oferecer grupo que o ingest recusa.
+    expect(caps.groups).toBe("limited");
     expect(caps.costPerMessage).toBe(false);
   });
 });

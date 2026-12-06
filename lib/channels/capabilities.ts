@@ -106,7 +106,13 @@ export const CHANNEL_CAPABILITIES: Record<ProviderDeMensagem, ChannelCapabilitie
     // `sendVoice` exige ogg/opus e NÃO converte — mesma restrição do canal
     // oficial, e o motivo de ser `opus-only` e não `server-convert`.
     voiceNote: "opus-only",
-    groups: "full",
+    // LIMITADO, e a limitação é nossa, não da plataforma: o Telegram suporta
+    // grupo por completo, mas `conversations` tem índice único parcial
+    // (`where is_group = false`) e a ingestão de grupo é outra pergunta de
+    // modelagem (quem é o contato de um grupo, quem é o assignee). Declarar
+    // `full` aqui prometeria na matriz o que o ingest recusa com
+    // `grupo_nao_suportado`.
+    groups: "limited",
     // Bot API é gratuita. Se um dia houver custo, é aqui que ele aparece.
     costPerMessage: false,
   },

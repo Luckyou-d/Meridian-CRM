@@ -1,5 +1,10 @@
 import { ingestSocialInbound, socialPayloadBelongsToSession } from "./social/ingest";
 import { CHANNEL_PROVIDER_SOCIAL } from "./capabilities";
+import { CHANNEL_PROVIDER_TELEGRAM } from "./capabilities";
+import { lerEnvelopeTelegram, mensagemDeEntrada } from "./telegram/envelope";
+import { telegramCredentials } from "./telegram/env";
+import { ingestTelegramInbound } from "./telegram/ingest";
+import { TELEGRAM_SECRET_HEADER, verifyTelegramSecret } from "./telegram/webhook";
 /**
  * Entrada de webhook, do lado de dentro do seam.
  *
@@ -45,6 +50,13 @@ export interface InboundWebhookInput {
      *  números ligados, "WhatsApp fora do ar" não diz QUAL. */
     display_name?: string | null;
     phone_number?: string | null;
+    /**
+     * Só canais de primeira parte preenchem. OPCIONAL porque a rota genérica
+     * não a seleciona: enquanto o bot é da INSTALAÇÃO (env), a fonte é
+     * `telegramCredentials()`, e trazer uma coluna nova ao `select` quebraria
+     * o webhook inteiro num banco que ainda não aplicou a migration.
+     */
+    telegram_bot_id?: string | null;
   };
   rawBody: string;
   /** Todos os headers da requisição — cada canal lê o SEU. */
@@ -72,13 +84,27 @@ export type InboundWebhookOutcome =
  * trabalho — e respondido sem nomear provider do lado de fora.
  */
 export function acceptsInboundWebhook(provider: string): boolean {
-  return provider === CHANNEL_PROVIDER_ZERNIO || provider === CHANNEL_PROVIDER_SOCIAL;
+  return (
+    provider === CHANNEL_PROVIDER_ZERNIO ||
+    provider === CHANNEL_PROVIDER_SOCIAL ||
+    provider === CHANNEL_PROVIDER_TELEGRAM
+  );
 }
 
 /** Authenticate before archiving raw payloads. The handler repeats this guard for non-HTTP callers. */
 export function verifyInboundWebhookSignature(provider: string, raw: string, headers: Headers, secret: string | null): boolean {
-  return acceptsInboundWebhook(provider) && !!secret && secret.length >= MIN_SECRET_LEN &&
-    verifyZernioSignature(raw, headers.get("x-zernio-signature"), secret);
+  if (!acceptsInboundWebhook(provider)) return false;
+  if (!secret || secret.length < MIN_SECRET_LEN) return false;
+
+  if (provider === CHANNEL_PROVIDER_TELEGRAM) {
+    // O Telegram NÃO assina o corpo: o header devolve o `secret_token` que quem
+    // registrou o webhook escolheu. Por isso `raw` não entra na conta — e é
+    // exatamente por isso que reaproveitar a verificação do parceiro aqui daria
+    // uma checagem que nunca falha.
+    return verifyTelegramSecret(headers.get(TELEGRAM_SECRET_HEADER), secret);
+  }
+
+  return verifyZernioSignature(raw, headers.get("x-zernio-signature"), secret);
 }
 
 export async function inboundPayloadBelongsToSession(admin: SupabaseClient, input: InboundWebhookInput): Promise<boolean> {
@@ -97,6 +123,8 @@ export async function handleInboundWebhook(
     case CHANNEL_PROVIDER_SOCIAL:
     case CHANNEL_PROVIDER_ZERNIO:
       return zernioInbound(admin, input);
+    case CHANNEL_PROVIDER_TELEGRAM:
+      return telegramInbound(admin, input);
     default:
       // Token de um canal que não entra por aqui. É configuração trocada, não
       // ataque — mas processar seria ler o payload com o parser errado.
@@ -213,4 +241,65 @@ async function zernioInbound(
     payload,
   });
   return { ok: true, body: { ...r } };
+}
+
+/**
+ * A entrada do Telegram.
+ *
+ * Verificação PRIMEIRO, contrato depois, ingestão por último — a mesma ordem do
+ * parceiro, e não por simetria: ler o corpo antes de saber que ele veio de quem
+ * diz vir é transformar o webhook num endpoint público de escrita.
+ *
+ * `raw` não entra na verificação (o Telegram não assina o corpo), e é por isso
+ * que ela não pode ser a mesma função do parceiro.
+ */
+async function telegramInbound(
+  admin: SupabaseClient,
+  input: InboundWebhookInput,
+): Promise<InboundWebhookOutcome> {
+  // Fail-closed. Sem `secret_token` configurado no `setWebhook`, NÃO existe modo
+  // "aceita assim mesmo": essa exceção é o que deixa qualquer um forjar
+  // mensagem de cliente sabendo a URL.
+  if (!input.secret || input.secret.length < MIN_SECRET_LEN) {
+    return { ok: false, code: "unauthorized", message: "webhook_secret_unavailable" };
+  }
+  if (!verifyTelegramSecret(input.headers.get(TELEGRAM_SECRET_HEADER), input.secret)) {
+    return { ok: false, code: "unauthorized", message: "bad_secret" };
+  }
+
+  const leitura = lerEnvelopeTelegram(input.rawBody);
+  if (!leitura.ok) {
+    if (leitura.motivo === "json_invalido") {
+      return { ok: false, code: "invalid_json", message: "invalid_json" };
+    }
+    return {
+      ok: false,
+      code: "contrato_violado",
+      message: `payload fora do contrato do canal: ${leitura.campos.join(", ")}`,
+    };
+  }
+
+  const entrada = mensagemDeEntrada(leitura.update);
+  if (!entrada) {
+    // Edição, mídia ou evento de serviço: 200 para o Telegram parar de
+    // reentregar, com o motivo escrito. Recusar faria a reentrega durar para
+    // sempre por um payload que nunca vai servir.
+    return { ok: true, body: { status: "ignored", reason: "evento_sem_interesse" } };
+  }
+
+  // O bot é da INSTALAÇÃO (env), como no WAHA. A coluna `telegram_bot_id` já
+  // existe para o dia em que houver mais de um bot por instalação; hoje ela
+  // vem `undefined` porque a rota genérica não a seleciona de propósito.
+  const botId = input.session.telegram_bot_id ?? telegramCredentials()?.botId;
+  if (!botId) {
+    return { ok: true, body: { status: "ignored", reason: "bot_desconhecido" } };
+  }
+
+  const resultado = await ingestTelegramInbound(admin, {
+    organizationId: input.session.organization_id,
+    channelSessionId: input.session.id,
+    botId,
+    inbound: entrada,
+  });
+  return { ok: true, body: { ...resultado } };
 }
