@@ -1,0 +1,83 @@
+name: db-contract
+
+# O CONTRATO DO BANCO, ISOLADO.
+#
+# O `ci.yml` já roda `pnpm test:db` (jobs `invariants`/`invariants-majors`), mas
+# ele carrega junto um monte de gate herdado — cercas, release, shell — e o
+# sinal de "o schema está de pé?" se perde no ruído. Este workflow responde UMA
+# pergunta: o `baseline.sql` e a cadeia de migrations produzem o schema que os
+# invariantes exigem?
+#
+# Por que isso importa mais que o resto: `pnpm test:db` aplica o baseline DUAS
+# vezes (install e update, com ON_ERROR_STOP), então ele mede idempotência de
+# DDL — algo que `typecheck` e `lint` não veem e que nenhum teste unitário
+# alcança. É o único gate que pega uma constraint reconstruída em série, um
+# vocabulário de CHECK que ficou para trás, ou uma coluna que só existe na
+# migration e não chega a quem instala do zero.
+#
+# O que ele NÃO prova: que o app funciona. Só que o banco que o app espera é o
+# banco que o script de instalação cria.
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "supabase/**"
+      - "tests/invariants/**"
+      - "scripts/test-db.sh"
+      - ".github/workflows/db-contract.yml"
+  pull_request:
+    paths:
+      - "supabase/**"
+      - "tests/invariants/**"
+      - "scripts/test-db.sh"
+      - ".github/workflows/db-contract.yml"
+
+# Cancelamento da rodada superada: push novo sobre o mesmo ref torna a anterior
+# irrelevante, e este job sobe um container Postgres.
+concurrency:
+  group: db-contract-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  invariants:
+    name: baseline install+update × invariantes
+    runs-on: ubuntu-latest
+    # O teto é DECLARADO, não implícito: subir o container, aplicar ~1.9 MB de
+    # baseline duas vezes e rodar cada arquivo de invariante num banco próprio
+    # leva minutos. Um timeout herdado do job curto mataria isto no meio, e um
+    # job morto por timeout se parece com "não rodou", não com "reprovou".
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # `pnpm test:db`, nunca `bash scripts/test-db.sh`: o script recusa rodar
+      # quando `vitest` não está no PATH, porque um `bash` direto sai com 127 e
+      # o log enche de ✓ com a suíte NUNCA tendo rodado. O `pnpm` põe
+      # `node_modules/.bin` no PATH; é isso que separa "passou" de "não rodou".
+      - name: baseline install+update e invariantes
+        run: pnpm test:db
+
+      - name: Guardar o log se falhar
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-contract-log
+          path: |
+            supabase/baseline.sql
+          retention-days: 7

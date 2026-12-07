@@ -167,6 +167,15 @@ const GATILHO_ESPERADO: Record<string, { condicao: string | null; efeito: string
   // CI. Um job de matriz se chamaria `invariants-majors (15)`: a proteção
   // passaria a esperar para sempre um check que nenhum run produz e NENHUM PR
   // mergearia. Por isso o agregado existe — e por isso ele precisa de `always()`.
+  "db-contract.yml::invariants": {
+    condicao: null,
+    efeito:
+      "Este é o gate ISOLADO do contrato do banco: aplica o `baseline.sql` duas vezes " +
+      "(install e update) e roda cada invariante num banco próprio. Desligá-lo deixa o " +
+      "schema sem nenhum medidor — `typecheck` e `lint` não leem DDL, e nenhum teste " +
+      "unitário vê uma constraint reconstruída em série ou uma coluna que só existe na " +
+      "migration e não chega a quem instala do zero.",
+  },
   "ci.yml::invariants": {
     condicao: "always()",
     efeito:
