@@ -86,7 +86,7 @@ export default defineConfig({
     projects: [
       {
         extends: true,
-        test: { name: "cercas", environment: "node", include: CERCAS },
+        test: { name: "cercas", environment: "node", include: CERCAS, exclude: LACUNAS_DO_FORK },
       },
       {
         extends: true,

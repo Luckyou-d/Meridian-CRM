@@ -68,6 +68,11 @@ jobs:
       # reprovado". A action composta também tira o registry do caminho crítico
       # (ver o cabeçalho dela).
       - uses: ./.github/actions/preparar-node
+        # O teto do PASSO, separado do teto do job: a action instala pnpm pelo
+        # self-installer, e o cache frio dessa instalação já foi medido em até
+        # 433 s. Sem teto próprio, o passo come o orçamento da suíte e o job
+        # morre por tempo — que se parece com "não rodou", não com "reprovou".
+        timeout-minutes: 10
 
       # `pnpm test:db`, nunca `bash scripts/test-db.sh`: o script recusa rodar
       # quando `vitest` não está no PATH, porque um `bash` direto sai com 127 e
