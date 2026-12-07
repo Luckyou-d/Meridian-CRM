@@ -23,16 +23,22 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/workflows/db-contract.yml"
+      - ".github/actions/preparar-node/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "scripts/test-db.sh"
       - "supabase/**"
       - "tests/invariants/**"
-      - "scripts/test-db.sh"
-      - ".github/workflows/db-contract.yml"
   pull_request:
     paths:
+      - ".github/workflows/db-contract.yml"
+      - ".github/actions/preparar-node/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "scripts/test-db.sh"
       - "supabase/**"
       - "tests/invariants/**"
-      - "scripts/test-db.sh"
-      - ".github/workflows/db-contract.yml"
 
 # Cancelamento da rodada superada: push novo sobre o mesmo ref torna a anterior
 # irrelevante, e este job sobe um container Postgres.
@@ -53,18 +59,15 @@ jobs:
     # job morto por timeout se parece com "não rodou", não com "reprovou".
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
+      # Node 22 + o pnpm FIXADO em `packageManager` + `pnpm install`, num passo
+      # só. Não escreva aqui `pnpm/action-setup` com `version:`: o action recusa
+      # quando `package.json` já declara `packageManager`, e a falha é imediata
+      # — o job morre em segundos e parece "workflow quebrado", não "gate
+      # reprovado". A action composta também tira o registry do caminho crítico
+      # (ver o cabeçalho dela).
+      - uses: ./.github/actions/preparar-node
 
       # `pnpm test:db`, nunca `bash scripts/test-db.sh`: o script recusa rodar
       # quando `vitest` não está no PATH, porque um `bash` direto sai com 127 e
@@ -72,12 +75,3 @@ jobs:
       # `node_modules/.bin` no PATH; é isso que separa "passou" de "não rodou".
       - name: baseline install+update e invariantes
         run: pnpm test:db
-
-      - name: Guardar o log se falhar
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: db-contract-log
-          path: |
-            supabase/baseline.sql
-          retention-days: 7
