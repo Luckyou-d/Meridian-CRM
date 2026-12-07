@@ -4,7 +4,7 @@
 
 **面向跨境客户经营的 AI-native CRM —— 把渠道差异收敛为能力契约，让 Agent 在受控范围内读取事实、分析商机、产出带来源的报告。**
 
-[▶ 在线演示](https://meridian.harveydu.top) · [架构](#架构) · [快速开始](#快速开始) · [接入新渠道](#接入新渠道) · [文档](./docs)
+[▶ 在线演示](https://meridian.harveydu.top) · [架构](#架构) · [快速开始](#快速开始) · [接入新渠道](#接入新渠道) · [文档](./docs) · [English](./README.en.md)
 
 </div>
 
@@ -167,13 +167,11 @@ pnpm dev:crons         # 本地调度（可选）
 首个账号由脚本创建（应用没有注册页）：
 
 ```bash
-OWNER_EMAIL='voce@empresa.com' OWNER_PASSWORD='senha-com-12-ou-mais' \
-OWNER_ORG_NAME='Minha Empresa' pnpm exec tsx scripts/bootstrap-owner.ts
+OWNER_EMAIL='you@example.com' OWNER_PASSWORD='a-strong-password-12+' \
+OWNER_ORG_NAME='My Company' pnpm exec tsx scripts/bootstrap-owner.ts
 ```
 
-> 完整配置说明见 [docs/QUICKSTART.md](./docs/QUICKSTART.md) 与 [docs/SETUP.md](./docs/SETUP.md)（后者为葡语，覆盖全部 120 个变量）。
-
-> 完整配置说明见 [docs/SETUP.md](./docs/SETUP.md)（部分文档为葡语，正在逐步英文化）。
+> 配置参考：[docs/QUICKSTART.md](./docs/QUICKSTART.md)（15 分钟、8 个变量）与 [docs/SETUP.md](./docs/SETUP.md)（逐变量）。各文档的语言与状态见 [docs/LANGUAGE.md](./docs/LANGUAGE.md)。
 
 ## 接入新渠道
 
@@ -224,12 +222,14 @@ bash hostgator-setup-kit/backup.sh       # 备份
 
 | 文档 | 内容 |
 |---|---|
-| [docs/SETUP.md](./docs/SETUP.md) | 逐项配置说明 |
+| [docs/QUICKSTART.md](./docs/QUICKSTART.md) | 15 分钟跑起来（[English](./docs/QUICKSTART.en.md)） |
+| [docs/SETUP.md](./docs/SETUP.md) | 逐变量配置参考（葡语原文，见语言规范） |
 | [docs/architecture](./docs/architecture) | 分层与请求流程 |
 | [docs/doctrine](./docs/doctrine) | 渠道限制、打包、迁移等设计纪律 |
 | [docs/threat-model.md](./docs/threat-model.md) | 自托管攻击面 |
 | [docs/white-label.md](./docs/white-label.md) | 品牌与多租户定制 |
 | [docs/FORK-NOTES.md](./docs/FORK-NOTES.md) | 本 fork 的范围、删除了什么、已知测试缺口 |
+| [docs/LANGUAGE.md](./docs/LANGUAGE.md) | 哪份文档是什么语言，以及为什么 |
 
 ## 许可与致谢
 
