@@ -10,6 +10,18 @@
 
 ---
 
+![工作台：客户与线索](./docs/screenshots/demo-workbench.png)
+
+<p align="center"><sub><b>客户与线索</b> · 触达渠道、关联商机、AI 状态与待人工确认项在同一张表里（<a href="https://meridian.harveydu.top">在线演示</a>）</sub></p>
+
+| 会话收件箱（移动端） | 架构导览 |
+|---|---|
+| ![移动端会话收件箱](./docs/screenshots/demo-mobile.png) | ![架构导览](./docs/screenshots/demo-architecture.png) |
+
+> 以上截图来自 `demo/` 的静态演示：数据是虚构的，交互只写 localStorage，**不会有任何真实外发**。
+
+---
+
 ## 它是什么
 
 跨境销售的客户不只在 WhatsApp 里：不同地区的客户分散在多个即时通讯渠道，而各渠道的消息窗口规则、模板审批、封禁风险与身份标识完全不同——同一套发送策略在一个渠道合规，在另一个渠道就会被拒或被限流。
