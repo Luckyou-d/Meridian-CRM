@@ -175,6 +175,13 @@ jobs:
       # Seleção e medições: o bloco `projects` de vitest.config.ts.
       - name: Cercas estruturais
         if: matrix.parte == 1
+        # Metade de `tests/fork-known-gaps.json` é CERCA — guarda estrutural que
+        # lê o repositório e não importa código do produto, logo cai no projeto
+        # `cercas`, não no `produto`. Sem o mesmo recorte aqui, a lista de
+        # exclusão não vale nesta metade e o job fica vermelho pela mesma classe
+        # de defeito que ela existe para recortar.
+        env:
+          FORK_GAPS: "1"
         run: pnpm cercas
 
       - name: Typecheck
