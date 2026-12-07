@@ -34,8 +34,34 @@ name: e2e
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
+  workflow_dispatch: {}
+
+# ─── POR QUE ESTE WORKFLOW NÃO RODA SOZINHO NESTE FORK ──────────────────────
+#
+# O `e2e` mede o produto INTEIRO com uma stack de verdade: sobe Supabase local
+# (Docker), WAHA, o par Redis, semeia organização e dono, constrói a imagem e
+# roda Playwright em quatro partes. Não usa segredo nenhum — `gerar-env-e2e.sh`
+# tira tudo de `supabase status` —, então não existe "ligar com secret".
+#
+# O que existe é custo: 5 partes com teto de 30 min cada, disparadas em TODO push
+# para a `main`. Enquanto o fork ainda está sendo montado, isso queima ~30 min
+# de runner por push e pinta um X vermelho que não fala do código.
+#
+# O DESLIGAMENTO É DE GATILHO, e isso é escolha, não preguiça: o agregador do
+# `e2e` recusa `skipped` fora de pull_request (ver
+# tests/unit/e2e-so-aceita-pulo-declarado.test.ts — "push sim success success" é
+# a única forma aceita com partes puladas fora de PR). Fazer `e2e-alcance`
+# devolver `nao` no push só MUDARIA o vermelho de lugar, do Playwright para o
+# agregador. Então o disparo automático sai; o workflow continua completo e
+# continua rodando em pull_request (onde a régua de alcance decide) e por
+# `workflow_dispatch`.
+#
+# COMO VOLTAR A RODAR O PARQUE INTEIRO: acrescente de volta ao bloco `on:`
+#
+#   push:
+#     branches: [main]
+#
+# A régua, as partes e o agregador estão intactos — nada foi apagado.
 
 # O GITHUB_TOKEN deste job serve a `actions/checkout` (clone) e a
 # `actions/setup-node` (manifest de `actions/node-versions`, repo público).
