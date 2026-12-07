@@ -1135,7 +1135,7 @@ tbody tr:hover td { background: var(--bg-weak); }
   flex-shrink: 0;
 }
 .ch-icon.wa { background: rgba(34, 197, 94, 0.14); color: #16a34a; }
-.ch-icon.wx { background: rgba(16, 185, 129, 0.14); color: #059669; }
+.ch-icon.tg { background: rgba(16, 185, 129, 0.14); color: #059669; }
 .ch-icon.mail { background: rgba(249, 115, 22, 0.14); color: #ea580c; }
 .ch-icon.phone { background: var(--bg-weak); color: var(--text-sub); border: 1px solid var(--border); }
 .ch-icon.muted-ch { background: transparent; color: var(--text-soft); opacity: 0.45; }

@@ -24,7 +24,7 @@ window.DemoViews = (function () {
     mail: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
     phone: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
     wa: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
-    wx: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="10.5" r="5.5"/><path d="M16.5 11.5a4.5 4.5 0 1 1-4.1 6.3"/></svg>',
+    tg: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
     check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
     send: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
     shield: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6l8-3Z"/></svg>',
@@ -168,16 +168,16 @@ window.DemoViews = (function () {
 
   function channelMicroIcon(channel) {
     if (channel === 'WhatsApp') return `<span class="ch-icon wa" title="WhatsApp">${MINI_SVG.wa}</span>`;
-    if (channel === '微信客服' || channel === '微信私域') return `<span class="ch-icon wx" title="微信">${MINI_SVG.wx}</span>`;
+    if (channel === 'Telegram') return `<span class="ch-icon tg" title="Telegram">${MINI_SVG.tg}</span>`;
     return `<span class="ch-icon mail" title="${esc(channel)}">${MINI_SVG.mail}</span>`;
   }
 
   function renderReachIcons(c) {
-    const ch = c.channels || { wa: false, wx: false, mail: !!c.email, phone: !!c.phone };
+    const ch = c.channels || { wa: false, tg: false, mail: !!c.email, phone: !!c.phone };
     return `
       <div class="reach-row">
         <span class="ch-icon ${ch.wa ? 'wa' : 'muted-ch'}" title="${ch.wa ? 'WhatsApp 已连通' : '未开通 WhatsApp'}">${MINI_SVG.wa}</span>
-        <span class="ch-icon ${ch.wx ? 'wx' : 'muted-ch'}" title="${ch.wx ? '微信客服已连通' : '未关联微信'}">${MINI_SVG.wx}</span>
+        <span class="ch-icon ${ch.tg ? 'tg' : 'muted-ch'}" title="${ch.tg ? 'Telegram 已连通' : '未连接 Telegram'}">${MINI_SVG.tg}</span>
         <span class="ch-icon ${ch.mail ? 'mail' : 'muted-ch'}" title="${esc(c.email || '暂无邮箱')}">${MINI_SVG.mail}</span>
         <span class="ch-icon ${ch.phone ? 'phone' : 'muted-ch'}" title="${esc(c.phone || '暂不支持电话')}">${MINI_SVG.phone}</span>
       </div>`;
@@ -260,7 +260,7 @@ window.DemoViews = (function () {
             <div class="kpi-icon-box">${MINI_SVG.inbox}</div>
             <div class="kpi-label">收件箱未读消息</div>
             <div class="kpi-val">${unreadConvs}</div>
-            <div class="kpi-sub">WhatsApp & 微信客服统一归并</div>
+            <div class="kpi-sub">WhatsApp & Telegram 统一归并</div>
           </div>
           <div class="kpi-cell clickable" data-nav="/app/ai/memory">
             <div class="kpi-icon-box">${MINI_SVG.brain}</div>

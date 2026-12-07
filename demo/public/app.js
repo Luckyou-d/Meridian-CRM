@@ -996,7 +996,7 @@
               avatarTone: 'tone-blue',
               email: 'contact@company.cn',
               phone: document.getElementById('m-ct-phone').value.trim() || '+86 138-0000-0000',
-              channels: { wa: true, wx: false, mail: true, phone: true },
+              channels: { wa: true, tg: false, mail: true, phone: true },
               source: '手动录入',
               tags: ['新线索'],
               crmCategory: 'interested',
