@@ -57,15 +57,20 @@ function camposDaConfig(): string[] {
 /** Arquivos que leem o campo, fora do próprio módulo que o carrega. */
 function consumidoresDe(campo: string): string[] {
   try {
+    // `git grep`, e não `rg`: git está em qualquer runner, ripgrep não está.
     const saida = execFileSync(
-      "rg",
-      ["-l", "-F", "-e", `agentConfig.${campo}`, "-e", `agentConfig?.${campo}`, "--glob", "*.ts", "--glob", "*.tsx", "lib", "workers", "app"],
+      "git",
+      ["grep", "-l", "-F", "-e", `agentConfig.${campo}`, "-e", `agentConfig?.${campo}`, "--", "lib", "workers", "app"],
       { cwd: RAIZ, encoding: "utf8" },
     );
-    return saida.split("\n").filter((f) => f !== "" && !f.includes("agent-config"));
-  } catch {
-    // `rg` sai com 1 quando não encontra nada — ausência, não falha.
-    return [];
+    return saida.split("\n").filter((f) => /\.tsx?$/.test(f) && !f.includes("agent-config"));
+  } catch (erro) {
+    // `git grep` sai com 1 quando não encontra nada — ausência, não falha.
+    // Qualquer outra saída é o INSTRUMENTO quebrado, e engolir isso é o que fazia
+    // "nenhum consumidor" parecer resultado: em CI sem rg, todo campo virava
+    // "nunca aplicado" em silêncio.
+    if ((erro as { status?: number }).status === 1) return [];
+    throw erro;
   }
 }
 

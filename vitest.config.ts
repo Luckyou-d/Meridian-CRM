@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { selecionarCercas } from "./vitest.cercas";
 
-import lacunasDoFork from "./tests/fork-known-gaps.json";
+import lacunasDoFork from "./fork-known-gaps.json";
 
 // As guardas estruturais — o arquivo de teste que só lê o repositório (baseline
 // × cadeia, MANIFEST, varredura de anon, docs, workflows) e não importa código
@@ -19,7 +19,7 @@ const CERCAS = selecionarCercas(__dirname);
  * quem roda na própria máquina vê a verdade inteira; quem olha o CI vê a fatia
  * que este fork se compromete a manter verde.
  *
- * A lista é DADO (`tests/fork-known-gaps.json`), não flag solta no YAML, e há
+ * A lista é DADO (`fork-known-gaps.json`, na raiz), não flag solta no YAML, e há
  * um teste que reprova entrada sem documentação em `docs/FORK-NOTES.md` e
  * entrada obsoleta (arquivo que já não existe). Sem esse par, a lista cresceria
  * em silêncio — que é exatamente o modo de falha que ela existe para evitar.

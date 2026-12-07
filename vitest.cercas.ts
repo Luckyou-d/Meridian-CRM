@@ -54,7 +54,12 @@ function* arquivosDeTeste(raiz: string, dir: string): Generator<string> {
 }
 
 export function selecionarCercas(raiz: string): string[] {
+  // Barra SEMPRE para frente, ANTES de qualquer comparação: o glob do vitest não
+  // casa \\ (Windows), e o `startsWith` de SUITES_DE_OUTRO_RUNNER também não — medido:
+  // no Windows a lista de cercas trazia tests/invariants/**, e a seleção vazia
+  // parecia "nenhuma cerca".
   return [...arquivosDeTeste(raiz, raiz)]
+    .map((f) => f.split("\\").join("/"))
     .filter((f) => !SUITES_DE_OUTRO_RUNNER.some((p) => f.startsWith(p)))
     .filter((f) => ehCerca(readFileSync(join(raiz, f), "utf-8")))
     .sort();

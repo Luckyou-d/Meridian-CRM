@@ -175,7 +175,7 @@ jobs:
       # Seleção e medições: o bloco `projects` de vitest.config.ts.
       - name: Cercas estruturais
         if: matrix.parte == 1
-        # Metade de `tests/fork-known-gaps.json` é CERCA — guarda estrutural que
+        # Metade de `fork-known-gaps.json` é CERCA — guarda estrutural que
         # lê o repositório e não importa código do produto, logo cai no projeto
         # `cercas`, não no `produto`. Sem o mesmo recorte aqui, a lista de
         # exclusão não vale nesta metade e o job fica vermelho pela mesma classe
@@ -276,7 +276,7 @@ jobs:
       # são a suíte inteira, uma vez só. Localmente o comando continua sendo
       # `pnpm test:unit`, sem recorte.
       - name: Unit tests (parte ${{ matrix.parte }}/2)
-        # FORK_GAPS=1 liga o recorte de `tests/fork-known-gaps.json`: os arquivos
+        # FORK_GAPS=1 liga o recorte de `fork-known-gaps.json`: os arquivos
         # que falham por causa HERDADA, do repositório de origem, e não por causa
         # deste fork. A lista é dado e tem catraca própria
         # (`tests/unit/fork-lacunas-documentadas.test.ts`: entrada precisa de

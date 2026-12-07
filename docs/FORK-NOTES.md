@@ -35,7 +35,7 @@
 
 CI 跑的是 `FORK_GAPS=1 pnpm test:unit`——**排除**下面 19 个文件；**本地跑不排除**，所以你在这台机器上永远看得到全部真相。这个开关是 opt-in 的，因为"我知道哪些红、我选择度量哪一部分"和"我把红藏起来了"是两件事。
 
-排除清单是数据文件 [`tests/fork-known-gaps.json`](../tests/fork-known-gaps.json)，不是散落在 YAML 里的 flag。它由一个守卫测试（`tests/unit/fork-lacunas-documentadas.test.ts`）看住：条目必须在这里被逐条写明、文件必须真的存在、`ambiente` 类不许超过 3 条。没有这三道闸，清单会在三个月里长到四十条，而 CI 的绿就不再意味着任何东西。
+排除清单是数据文件 [`fork-known-gaps.json`](../fork-known-gaps.json)，不是散落在 YAML 里的 flag。它由一个守卫测试（`tests/unit/fork-lacunas-documentadas.test.ts`）看住：条目必须在这里被逐条写明、文件必须真的存在、`ambiente` 类不许超过 3 条。没有这三道闸，清单会在三个月里长到四十条，而 CI 的绿就不再意味着任何东西。
 
 ### 被 CI 排除的 19 个文件
 

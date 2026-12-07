@@ -74,7 +74,7 @@ describe("guarda de namespace removido", () => {
     });
 
     const nomeLegado = new RegExp(["desk", "comm"].join(""), "i");
-    const nomes = execFileSync("rg", ["--files"], { cwd: RAIZ, encoding: "utf8" })
+    const nomes = execFileSync("git", ["ls-files"], { cwd: RAIZ, encoding: "utf8" })
       .trim()
       .split("\n")
       .filter((nome) => nomeLegado.test(nome));

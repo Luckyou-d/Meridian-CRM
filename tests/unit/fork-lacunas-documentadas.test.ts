@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 
-import lacunas from "../fork-known-gaps.json";
+import lacunas from "../../fork-known-gaps.json";
 
 /**
  * A LISTA DE LACUNAS DO FORK NÃO PODE CRESCER EM SILÊNCIO.
  *
- * `tests/fork-known-gaps.json` decide quais arquivos o CI deixa de rodar
+ * `fork-known-gaps.json` decide quais arquivos o CI deixa de rodar
  * (`FORK_GAPS=1`). Uma lista de exclusão sem catraca é o começo do fim: em três
  * meses ela tem quarenta entradas, ninguém sabe quem pôs a última, e o verde do
  * CI deixa de significar qualquer coisa.
