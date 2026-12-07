@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./assets/logo.svg" width="76" height="76" alt="Meridian CRM">
+
 # Meridian CRM
 
 **面向跨境客户经营的 AI-native CRM —— 把渠道差异收敛为能力契约，让 Agent 在受控范围内读取事实、分析商机、产出带来源的报告。**

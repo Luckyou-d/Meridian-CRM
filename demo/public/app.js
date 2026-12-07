@@ -362,7 +362,7 @@
             <div class="sidebar-header">
               <div class="brand" data-nav="/app">
                 <div class="brand-mark">
-                  <svg width="16" height="16" viewBox="0 0 216 216"><rect width="216" height="216" rx="48" fill="#c2410c"/><path d="M52 164V60l56 56 56-56v104" fill="none" stroke="#fff7ed" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/><circle cx="108" cy="116" r="12" fill="#fdba74"/></svg>
+                  <img src="/favicon.svg" width="16" height="16" alt="" />
                 </div>
                 <span class="brand-text">Meridian CRM</span>
               </div>

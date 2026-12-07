@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 216" role="img" aria-label="Meridian CRM">
+  <title>Meridian CRM</title>
+  <!--
+    Mark: an M whose valley carries a fixed point — the meridian line's anchor.
+    Geometry: the M occupies y 60..156 so its optical centre is the square's
+    centre (108,108); the dot sits at the valley opening, not on the vertex, so
+    it survives at 16px instead of merging into the stroke.
+  -->
+  <rect width="216" height="216" rx="48" fill="#c2410c"/>
+  <path d="M54 156V60l54 52 54-52v96" fill="none" stroke="#fff7ed" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="108" cy="88" r="8" fill="#fff7ed"/>
+</svg>

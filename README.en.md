@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./assets/logo.svg" width="76" height="76" alt="Meridian CRM">
+
 # Meridian CRM
 
 **An AI-native CRM for cross-border customer operations — channel differences collapse into one capability contract, and agents read facts, analyse opportunities and produce sourced reports inside a bounded scope.**
