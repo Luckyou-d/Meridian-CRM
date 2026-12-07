@@ -12,13 +12,35 @@
 
 ![工作台：客户与线索](./docs/screenshots/demo-workbench.png)
 
-<p align="center"><sub><b>客户与线索</b> · 触达渠道、关联商机、AI 状态与待人工确认项在同一张表里（<a href="https://meridian.harveydu.top">在线演示</a>）</sub></p>
+<p align="center"><sub><b>客户与线索</b> · 触达渠道、关联商机、AI 状态与待人工确认项，在同一张表里（<a href="https://meridian.harveydu.top">在线演示</a>）</sub></p>
 
-| 会话收件箱（移动端） | 架构导览 |
+### 界面
+
+| **Agent 工作台**：受控行动 / 需审批 / MISSION 外发护栏，场景卡片直接发起 | **业务本体论与评测**：口径目录、双库 PG15+PG17 门禁、七维评分 |
 |---|---|
-| ![移动端会话收件箱](./docs/screenshots/demo-mobile.png) | ![架构导览](./docs/screenshots/demo-architecture.png) |
+| ![Agent 工作台](./docs/screenshots/demo-workbench-agent.png) | ![业务本体论与评测](./docs/screenshots/demo-ontology-eval.png) |
 
-> 以上截图来自 `demo/` 的静态演示：数据是虚构的，交互只写 localStorage，**不会有任何真实外发**。
+| **客户记忆与规则**：哪些事实能进上下文、哪些要人工确认 | **会话收件箱**：多渠道线程、人工接管与 AI 托管并存 |
+|---|---|
+| ![客户记忆与规则](./docs/screenshots/demo-memory.png) | ![会话收件箱](./docs/screenshots/demo-inbox.png) |
+
+| **销售漏斗**：按阶段推进，停滞项有风险标记 | **概览看板**：待拍板、停滞、今日日程一屏 |
+|---|---|
+| ![销售漏斗](./docs/screenshots/demo-funnel.png) | ![概览看板](./docs/screenshots/demo-overview.png) |
+
+| **停滞风险雷达**：谁该跟进而没跟 | **移动端会话收件箱**：同一份数据的窄屏形态 |
+|---|---|
+| ![停滞风险雷达](./docs/screenshots/demo-radar.png) | ![移动端会话收件箱](./docs/screenshots/demo-mobile.png) |
+
+<details>
+<summary><b>架构导览（演示开屏的那一页）</b></summary>
+
+![架构导览](./docs/screenshots/demo-architecture.png)
+
+</details>
+
+> 以上截图全部来自 `demo/` 的静态演示：数据是虚构的，交互只写 localStorage，**不会有任何真实外发**。
+> 演示是**界面形态**，不是运行中的系统；真实系统的验证证据在 [docs/FORK-NOTES.md](./docs/FORK-NOTES.md)。
 
 ---
 
