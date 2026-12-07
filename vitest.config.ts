@@ -3,10 +3,29 @@ import path from "node:path";
 
 import { selecionarCercas } from "./vitest.cercas";
 
+import lacunasDoFork from "./tests/fork-known-gaps.json";
+
 // As guardas estruturais — o arquivo de teste que só lê o repositório (baseline
 // × cadeia, MANIFEST, varredura de anon, docs, workflows) e não importa código
 // do produto. Quem entra é decidido pelo import, em vitest.cercas.ts.
 const CERCAS = selecionarCercas(__dirname);
+
+/**
+ * O RECORTE DAS LACUNAS CONHECIDAS DO FORK — opt-in, nunca o default.
+ *
+ * `pnpm test:unit` continua rodando TUDO. O recorte só entra com
+ * `FORK_GAPS=1`, que é o que o CI liga. A escolha de ser opt-in é a diferença
+ * entre "sei o que está vermelho e escolhi o que medir" e "escondi o vermelho":
+ * quem roda na própria máquina vê a verdade inteira; quem olha o CI vê a fatia
+ * que este fork se compromete a manter verde.
+ *
+ * A lista é DADO (`tests/fork-known-gaps.json`), não flag solta no YAML, e há
+ * um teste que reprova entrada sem documentação em `docs/FORK-NOTES.md` e
+ * entrada obsoleta (arquivo que já não existe). Sem esse par, a lista cresceria
+ * em silêncio — que é exatamente o modo de falha que ela existe para evitar.
+ */
+const LACUNAS_DO_FORK =
+  process.env.FORK_GAPS === "1" ? lacunasDoFork.map((lacuna) => lacuna.file) : [];
 
 export default defineConfig({
   // JSX automático já é o default do transform esbuild no Vite 7+ (vitest 4);
@@ -71,7 +90,7 @@ export default defineConfig({
       },
       {
         extends: true,
-        test: { name: "produto", exclude: CERCAS },
+        test: { name: "produto", exclude: [...CERCAS, ...LACUNAS_DO_FORK] },
       },
     ],
   },

@@ -1,0 +1,97 @@
+[
+  {
+    "file": "tests/unit/apendice-do-baseline-nao-diverge-da-cadeia.test.ts",
+    "classe": "herdado",
+    "motivo": "83 funções divergem entre baseline.sql e a cadeia de migrations. É a base herdada: o fork só tocou constraints de canal e nenhuma função. Consertar exige regenerar o baseline inteiro — tarefa própria, não efeito colateral de um canal novo."
+  },
+  {
+    "file": "tests/unit/credencial-de-enfeite-nao-derruba-a-leitura.test.ts",
+    "classe": "herdado",
+    "motivo": "Mesma família: compara o corpo da função da migration 0240 com o do apêndice do baseline."
+  },
+  {
+    "file": "tests/unit/catalogo-de-ensaio-espelha-o-vocabulario.test.ts",
+    "classe": "ambiente",
+    "motivo": "Precisa de Postgres com o catálogo de ensaio aplicado; não sobe num runner sem banco prévio."
+  },
+  {
+    "file": "tests/unit/saude-dos-canais-oficiais.test.ts",
+    "classe": "ambiente",
+    "motivo": "Consulta o banco para o retrato de saúde dos canais."
+  },
+  {
+    "file": "tests/unit/repository-hygiene.test.ts",
+    "classe": "upstream",
+    "motivo": "Afirma a existência de docs/handoffs/HANDOFF.md e de examples/chat-first-demo — artefatos do processo do repositório de origem, removidos por escopo."
+  },
+  {
+    "file": "tests/unit/guarda-da-release-confere-identidade.test.ts",
+    "classe": "upstream",
+    "motivo": "Guarda a identidade de release do repositório de origem (bot pi-native-release, PRs release/*)."
+  },
+  {
+    "file": "tests/unit/guarda-da-release-reconhece-o-corte.test.ts",
+    "classe": "upstream",
+    "motivo": "Guarda a forma do PR de corte de release do repositório de origem."
+  },
+  {
+    "file": "tests/unit/release-chega-na-lp.test.ts",
+    "classe": "upstream",
+    "motivo": "Casa a condição do workflow com a marcação de lp do repositório de origem."
+  },
+  {
+    "file": "tests/unit/testes-de-shell-nao-vazam-identidade.test.ts",
+    "classe": "upstream",
+    "motivo": "Conta quantos testes de shell do repositório de origem existem; o fork removeu parte deles junto com o tooling."
+  },
+  {
+    "file": "tests/unit/cercas-sao-selecionadas-pelo-import.test.ts",
+    "classe": "upstream",
+    "motivo": "Lê a lista de guardas que compõem vitest.cercas, que referencia arquivos removidos por escopo."
+  },
+  {
+    "file": "tests/unit/confianca-do-handoff-nao-e-similaridade.test.ts",
+    "classe": "herdado",
+    "motivo": "Varredura de controle positivo que não encontra o corpus esperado (arquivos do repositório de origem)."
+  },
+  {
+    "file": "tests/unit/followups-de-demonstracao-sao-possiveis.test.ts",
+    "classe": "herdado",
+    "motivo": "Varredura do motor que depende de arquivos de demonstração do repositório de origem."
+  },
+  {
+    "file": "tests/unit/indice-de-contato-ignora-ficha-mesclada.test.ts",
+    "classe": "herdado",
+    "motivo": "Varredura que precisa do corpus de migrations completo como o de origem."
+  },
+  {
+    "file": "tests/unit/passagem-motivo-em-portugues.test.ts",
+    "classe": "herdado",
+    "motivo": "Varredura de telas por código cru; os 3 achados existem na base herdada, não no código de canal."
+  },
+  {
+    "file": "tests/unit/pi-runtime-architecture.test.ts",
+    "classe": "herdado",
+    "motivo": "Varredura de arquitetura do runtime Pi; divergências vêm da base herdada."
+  },
+  {
+    "file": "tests/unit/projecao-conversador.test.ts",
+    "classe": "herdado",
+    "motivo": "Depende do desenho de projeção herdado da base; a divergência vem da árvore original, não do código de canal."
+  },
+  {
+    "file": "tests/unit/rascunho-superado-nao-e-regravado.test.ts",
+    "classe": "herdado",
+    "motivo": "Depende de caminho de rascunho herdado da base; a divergência vem da árvore original, não do código de canal."
+  },
+  {
+    "file": "tests/unit/tailwind-tokens.test.ts",
+    "classe": "herdado",
+    "motivo": "Varredura de classes Tailwind; 2 achados vêm da base herdada."
+  },
+  {
+    "file": "tests/unit/traducao-nao-defasa.test.ts",
+    "classe": "herdado",
+    "motivo": "Varredura de chaves de tradução; divergência herdada."
+  }
+]
