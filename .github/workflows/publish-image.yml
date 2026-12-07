@@ -53,6 +53,14 @@ on:
   # next 16.3 ele typecheca os `*.test.ts` colocados. O artefato que o
   # self-hoster instala era o único sem gate.
 
+# O GITHUB_TOKEN precisa de `packages: write` para empurrar no GHCR. Sem este
+# bloco, o token herda o default do repositorio — que, num repositorio novo, e
+# `contents: read` — e `docker push` volta "denied" DEPOIS de construir a
+# imagem inteira. O modo de falha e caro: 20 minutos de build para um 403.
+permissions:
+  contents: read
+  packages: write
+
 env:
   REGISTRY: ghcr.io
 
