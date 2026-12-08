@@ -23,6 +23,7 @@ import { z } from "zod";
 import { fail, ok } from "@/lib/api/wrappers";
 import { audit } from "@/lib/audit";
 import { requireRole } from "@/lib/auth/require-role";
+import { requireSupportWrite } from "@/lib/impersonate/support";
 import { checkRateLimit } from "@/lib/ai/dispatcher/rate-limit";
 import { connectTelegram, disconnectTelegram, readTelegramSession, TelegramConnectError } from "@/lib/channels/telegram/connect";
 import { env } from "@/lib/env";
@@ -64,6 +65,8 @@ export async function GET() {
 
 export async function POST(req: Request) {
   const requestId = REQUEST_ID();
+  const support = await requireSupportWrite();
+  if (support) return support;
   const auth = await requireRole("admin", { requestId, resource: "telegram_channel" });
   if (!auth.ok) return auth.response;
 
@@ -109,6 +112,8 @@ export async function POST(req: Request) {
 
 export async function DELETE() {
   const requestId = REQUEST_ID();
+  const support = await requireSupportWrite();
+  if (support) return support;
   const auth = await requireRole("admin", { requestId, resource: "telegram_channel" });
   if (!auth.ok) return auth.response;
   try {

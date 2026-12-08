@@ -185,6 +185,20 @@ describe("scripts/sonda-pdf-na-imagem.mjs", () => {
     );
     const job = linhas.slice(inicio, fim === -1 ? undefined : fim).join("\n");
 
+    // ─── A TAG DO BUILD É A MESMA DA SONDA ─────────────────────────────────
+    //
+    // Este gate olhava só o lado do CONSUMO: a sonda rodava
+    // `pi-native-smoke:pr`, e a asserção abaixo passava. O step de build,
+    // porém, publicava `pi-native-crm-smoke:pr` — nome diferente, imagem
+    // inexistente, e o pipeline só podia falhar com "pull access denied ...
+    // repository does not exist". Ficou assim até o primeiro build bem-sucedido
+    // chegar neste passo. Um gate que confere metade do par deixa a outra
+    // metade livre para divergir.
+    const tagDoBuild = job.match(/^\s*tags:\s*(pi-native-[a-z-]+:pr)\s*$/m)?.[1];
+    expect(tagDoBuild, "o step de build não declara 'tags: <nome>:pr'").toBe(
+      "pi-native-smoke:pr",
+    );
+
     // A imagem precisa existir antes de a sonda rodar.
     expect(job.indexOf("pi-native-smoke:pr")).toBeLessThan(job.indexOf("sonda-pdf-na-imagem.mjs"));
     // ...e a sonda roda DENTRO dela: mesma tag, executando o script montado.

@@ -220,6 +220,10 @@ bash hostgator-setup-kit/backup.sh       # backup
 
 Images are pinned by version through `APP_IMAGE` / `WORKER_IMAGE` / `SCHEDULER_IMAGE` in `.env` — do not use a moving tag.
 
+> ⚠️ **GHCR packages are private by default** (a public repository does not change that). After the first publish, flip all four packages to Public, otherwise `docker compose pull` on the VPS is denied:
+> `https://github.com/users/Luckyou-d/packages/container/pi-native-crm/settings` → Danger Zone → Change visibility.
+> `install.sh` resolves the latest published version itself (`ultima_versao_publicada` in `_common.sh`), so `:stable` is only a fallback.
+
 ## Docs
 
 | Document | Contents |

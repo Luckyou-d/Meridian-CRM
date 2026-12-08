@@ -21,19 +21,14 @@ name: Publicar imagem Docker (GHCR)
 on:
   # Publicação deliberadamente manual neste repositório interno.
   # Pull requests continuam construindo e descartando as imagens como gate.
+  #
+  # NÃO acrescente `push:`, `schedule:` nem `workflow_run:` aqui: o gate
+  # `packaging-artefato-do-cliente` reprova gatilho automático, e a razão está
+  # medida no cabeçalho (a tag de versão já foi MOVIDA depois de publicada, por
+  # dois caminhos disparando o mesmo build). Para publicar uma versão, dispare
+  # este workflow com `ref` = a tag; as tags semver saem do metadata.
   pull_request:
   workflow_dispatch: {}
-  # Tag de versão REABILITADO — sem ele, `promover-stable` nunca roda.
-  #
-  # Aquele job exige `event_name == 'push' && ref_type == 'tag'`, e este bloco
-  # tinha só PR e dispatch: `stable` não podia existir em hipótese nenhuma. Só
-  # que `.env.hostgator.example` PINA `APP_IMAGE=...:stable` — o kit apontava
-  # para uma tag que este repositório não tinha como criar.
-  #
-  # Push para a `main` continua sem publicar (só `v*` publica), que era a
-  # intenção original; o que faltava era o caminho da versão.
-  push:
-    tags: ['v*']
 
 permissions:
   contents: read
@@ -304,7 +299,7 @@ jobs:
           platforms: linux/amd64
           push: false
           load: true
-          tags: pi-native-crm-smoke:pr
+          tags: pi-native-smoke:pr
           build-args: |
             APP_VERSION=smoke
           # Mesmo escopo de cache do build-and-push: as camadas são idênticas,
@@ -324,7 +319,7 @@ jobs:
             -e SUPABASE_SERVICE_ROLE_KEY=chave-de-mentira \
             -e SUPABASE_DB_URL=postgres://u:p@127.0.0.1:5432/postgres \
             -e SENTRY_DSN=off \
-            pi-native-crm-smoke:pr
+            pi-native-smoke:pr
 
           # Espera o boot; falha rápido se o processo morreu (crashloop).
           pronto=nao
@@ -380,7 +375,7 @@ jobs:
             -v "$PWD/tests/fixtures/sample-text.pdf:/fixture.pdf:ro" \
             -v "$PWD/scripts/sonda-pdf-na-imagem.mjs:/sonda-pdf-na-imagem.mjs:ro" \
             -e PDF_ESPERADO="pi-native-crm RAG fixture" \
-            pi-native-crm-smoke:pr node /sonda-pdf-na-imagem.mjs
+            pi-native-smoke:pr node /sonda-pdf-na-imagem.mjs
 
       - name: Encerrar
         if: always()

@@ -220,6 +220,10 @@ bash hostgator-setup-kit/backup.sh       # 备份
 
 镜像通过 `.env` 中的 `APP_IMAGE` / `WORKER_IMAGE` / `SCHEDULER_IMAGE` 固定版本号——不要用浮动 tag。
 
+> ⚠️ **GHCR 的包默认是私有的**（仓库公开不影响包）。第一次发布后要把四个 package 逐个改成 Public，否则 VPS 上的 `docker compose pull` 会报 denied：
+> `https://github.com/users/Luckyou-d/packages/container/pi-native-crm/settings` → Danger Zone → Change visibility。
+> `install.sh` 会自己解析最新已发布版本（`_common.sh` 的 `ultima_versao_publicada`），所以 `:stable` 只是兜底值。
+
 ## 文档
 
 | 文档 | 内容 |
