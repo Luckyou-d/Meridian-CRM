@@ -87,20 +87,35 @@ CI 跑的是 `FORK_GAPS=1 pnpm test:unit`——**排除**下面 19 个文件；*
 
 | 改动 | 位置 | 测试 |
 |---|---|---|
-| Telegram 作为第一方渠道（能力矩阵、adapter、入站 webhook、幂等） | `lib/channels/telegram/`、migration 0409 | 156 个渠道测试 |
+| Telegram 作为第一方渠道（能力矩阵、adapter、入站 webhook、幂等） | `lib/channels/telegram/`、migration 0409 | 116 个渠道测试 |
+| Telegram 的连接入口（建会话、加密密钥、注册 webhook、对账） | `app/api/v1/channels/telegram/`、`telegram/connect.ts` | 11 个连接测试 |
 | 15 分钟快速开始 | `docs/QUICKSTART.md` | — |
 | `.env.example` 顶部的最小配置清单（122 个变量里只有 8 个必填） | `.env.example` | `env-example-sync` |
 | 镜像命名空间与仓库地址指向本仓库 | `hostgator-setup-kit/`、Dockerfile ×4、`docker-compose.prod.yml` | `namespace-das-imagens` |
 
 ---
 
-## 5. 怎么验证你读到的是真的
+## 5. 有意留的边界（不是待办清单）
+
+这三件事**能做而不做**，每条都有当时的判断。写在这里是为了让「没做完」和「决定不做」可区分——面试里这两句话的可信度完全不同。
+
+| 边界 | 为什么留 | 什么时候该补 |
+|---|---|---|
+| **Telegram 没有设置页卡片** | 接口已完整（`POST/GET/DELETE /api/v1/channels/telegram`，含对账与幂等），用它需要开浏览器控制台跑一次 `fetch`。补一张卡要过三道界面守卫：i18n AST 扫描（每条文案都要 `t()` 且补西语）、屏目录登记、以及「数据库词表代码不得出现在界面」的检查。成本约半天到一天，产出是一个没人点的按钮 | 当真有人要非技术接入时；在那之前 QUICKSTART §12 写了可执行步骤，不算黑箱 |
+| **群聊不支持** | 能力矩阵写的是 `groups: "limited"`，ingest 对群消息返回 `grupo_nao_suportado`。原因不是难，是 `conversations` 的唯一索引是**部分索引**（`where is_group = false`）——群会话是另一个建模问题：群里的「联系人」是谁、assignee 是谁 | 需要群聊场景时；届时先回答上面两个问题，再改索引 |
+| **媒体消息忽略** | 文本以外返回 `evento_sem_interesse`，不假装落库。附件要过下载、大小上限、Storage 三关，和文本不是同一条路径 | 需要发图片/文件时 |
+
+**共同点**：三个都选择了「明确拒绝并写清楚」，而不是「静默降级」。静默降级是这类系统最贵的缺陷——它让运维以为通道正常，而消息从来没到过。
+
+---
+
+## 6. 怎么验证你读到的是真的
 
 ```bash
 pnpm typecheck          # 0 error
 pnpm lint               # 0 error
 pnpm lint:channels      # 无新增债务
-pnpm exec vitest run tests/unit   # 8741 通过 / 50 失败，分类见 §3
+pnpm exec vitest run tests/unit   # 全量；CI 排除的那些见 §3
 ```
 
 数字会过期，命令不会。**先跑，再看这段话。**
