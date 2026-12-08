@@ -89,3 +89,54 @@ export async function sinalizarDigitando(
 ): Promise<void> {
   await chamar<boolean>(creds, "sendChatAction", { chat_id: chatId, action: "typing" });
 }
+
+/**
+ * Registro do webhook no Bot API.
+ *
+ * `secret_token` é o que o Telegram devolve em
+ * `X-Telegram-Bot-Api-Secret-Token` a cada entrega — é o ÚNICO material de
+ * autenticação da entrada, porque o corpo não é assinado. Quem chama passa um
+ * segredo gerado aqui e nunca o reenvia em claro para lugar nenhum.
+ *
+ * `allowed_updates` fica explícito para não receber o que o canal não trata
+ * (chat_member, inline_query…): evento que chega e é ignorado custa uma
+ * requisição e uma linha de log, e esconde que o parser não cobre aquele tipo.
+ */
+export async function setTelegramWebhook(
+  creds: TelegramCredentials,
+  url: string,
+  secretToken: string,
+): Promise<{ url: string; pendingUpdates: number }> {
+  const resultado = await chamar<{ url?: string; pending_update_count?: number }>(
+    creds,
+    "setWebhook",
+    {
+      url,
+      secret_token: secretToken,
+      allowed_updates: ["message", "edited_message"],
+      drop_pending_updates: false,
+    },
+  );
+  return { url: resultado?.url ?? url, pendingUpdates: resultado?.pending_update_count ?? 0 };
+}
+
+/** Remove o webhook. `false` quando o Telegram diz que não havia nada registrado. */
+export async function deleteTelegramWebhook(creds: TelegramCredentials): Promise<void> {
+  await chamar<boolean>(creds, "deleteWebhook", { drop_pending_updates: false });
+}
+
+/** O que o Telegram acha que está registrado — para reconciliar, não para adivinhar. */
+export async function getTelegramWebhookInfo(
+  creds: TelegramCredentials,
+): Promise<{ url: string; pendingUpdates: number; lastError: string | null }> {
+  const info = await chamar<{
+    url?: string;
+    pending_update_count?: number;
+    last_error_message?: string;
+  }>(creds, "getWebhookInfo", {});
+  return {
+    url: info?.url ?? "",
+    pendingUpdates: info?.pending_update_count ?? 0,
+    lastError: info?.last_error_message ?? null,
+  };
+}

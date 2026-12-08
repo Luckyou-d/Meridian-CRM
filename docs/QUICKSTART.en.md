@@ -186,26 +186,63 @@ Without it the rate limiter lives in process memory — fine for one process, wr
 
 ---
 
-## 12. Telegram (in progress)
+## 12. Connecting Telegram
 
-The Telegram channel's **data layer, outbound adapter and inbound webhook** are implemented and covered by tests, but there is **no connect screen yet**, and no way to create the `channel_sessions` row from the UI. In other words:
+Prerequisites: `NEXT_PUBLIC_APP_URL` must be a public **https** address (Telegram only accepts https webhooks), and `TELEGRAM_BOT_TOKEN` must be set (format `<bot_id>:<secret>`).
 
-- ✅ the code path is complete (`lib/channels/telegram/`, 116 channel tests)
-- ❌ you cannot "click once and be connected"
+Connecting does three things: create one `channel_sessions` row (with the encrypted webhook secret), register the webhook with the Bot API (including `secret_token`), and from then on persist each inbound message idempotently on `update_id`.
 
-What you can verify today is code level: `pnpm exec vitest run tests/unit/telegram-*`. End-to-end needs a connect entry point, which is the next piece of work.
+### The three actions
 
-Implemented and readable now:
+| Method | Path | Effect |
+|---|---|---|
+| `POST` | `/api/v1/channels/telegram` | connect (idempotent: reconciles instead of creating a second row) |
+| `GET` | `/api/v1/channels/telegram` | read state (compares `getWebhookInfo` against the local row) |
+| `DELETE` | `/api/v1/channels/telegram` | disconnect (`deleteWebhook` + archive the row) |
 
-| Location | Contents |
-|---|---|
-| `lib/channels/telegram/envelope.ts` | wire contract validation (`update_id` is the idempotency key) |
-| `lib/channels/telegram/webhook.ts` | constant-time comparison of `X-Telegram-Bot-Api-Secret-Token` |
-| `lib/channels/telegram/ingest.ts` | contact / conversation / message persistence, idempotent on `update_id` |
-| `lib/channels/telegram/adapter.ts` | outbound; private chats are **never** addressed by phone |
-| `supabase/migrations/…0409_telegram_canal.sql` | CHECK constraints and `telegram_bot_id` |
+All three require an **organisation admin** session (cookie).
 
----
+### How to run it
+
+Sign in to `/app`, then from the browser console (same origin, cookies included):
+
+```js
+// connect
+await (await fetch("/api/v1/channels/telegram", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ display_name: "Telegram · support bot" }),
+})).json()
+// → { already_connected, channel_id, webhook_url, pending_updates }
+
+// state
+await (await fetch("/api/v1/channels/telegram")).json()
+// → { connected, status, bot_id, webhook_url, pending_updates, last_error }
+```
+
+`connected: false` with a non-empty `webhook_url` means the local row exists but Telegram has nothing registered (or registered something else) — `last_error` carries the `getWebhookInfo` text. Running `POST` again realigns them.
+
+### Verify a message arrives
+
+Send the bot one message from your phone, then query:
+
+```sql
+select c.channel, c.provider_conversation_id, m.external_id, m.body
+  from messages m
+  join conversations c on c.id = m.conversation_id
+ where c.channel = 'telegram'
+ order by m.created_at desc limit 5;
+```
+
+`external_id` looks like `telegram:<bot>:<update_id>` — a redelivered update with the same id inserts exactly once.
+
+### Not done yet
+
+- **No settings card**: the API is the only entry point today. The card would live on `/app/connections`.
+- **Groups**: the capability matrix says `limited`, and ingest answers `grupo_nao_suportado`.
+- **Media**: anything other than text returns `evento_sem_interesse` rather than pretending to store it.
+
+Design details in `lib/channels/telegram/` and [FORK-NOTES](./FORK-NOTES.md).
 
 ## Next
 

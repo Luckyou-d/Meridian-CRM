@@ -245,6 +245,11 @@ export const AUDIT_ACTIONS = [
   "prospecting.approach_sent",
   "channel.pairing_code_requested",
   "channel.social_configured",
+  // Canal Telegram (Bot API, primeira parte). Separadas de `social_configured`
+  // porque ali o segredo é do intermediário e aqui é do NOSSO bot: quem audita
+  // "quem registrou um webhook nesta instalação" precisa distinguir as duas.
+  "channel.telegram_connected",
+  "channel.telegram_disconnected",
   "channel.ai_access_updated",
   "channel.reconnected",
   // Duas ações distintas de propósito: `deleted` apagou a linha (canal virgem),

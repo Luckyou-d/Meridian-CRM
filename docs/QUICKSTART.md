@@ -186,26 +186,63 @@ UPSTASH_REDIS_REST_TOKEN=xxxx
 
 ---
 
-## 12. 接入 Telegram（进行中）
+## 12. 接入 Telegram
 
-Telegram 渠道的**数据层、出站适配器、入站 webhook** 都已实现并有测试覆盖，但**还没有连接界面**，也还没有创建 `channel_sessions` 行的入口。也就是说：
+前提：`NEXT_PUBLIC_APP_URL` 必须是 **https 公网地址**（Telegram 只接受 https 的 webhook），且 `TELEGRAM_BOT_TOKEN` 已填（格式 `<bot_id>:<secret>`）。
 
-- ✅ 代码路径完整（`lib/channels/telegram/`，125 个渠道测试）
-- ❌ 不能从界面上"点一下就接上"
+接入做的事只有三件：建一行 `channel_sessions`（含加密的 webhook 密钥）、把 webhook 注册到 Bot API（带 `secret_token`）、之后每条入站消息按 `update_id` 幂等落库。
 
-现在能做的验证是代码级：`pnpm exec vitest run tests/unit/telegram-*`。端到端联调需要先补一个连接入口（下一步的工作）。
+### 三个动作
 
-已经实现、可以直接读的部分：
+| 方法 | 路径 | 作用 |
+|---|---|---|
+| `POST` | `/api/v1/channels/telegram` | 连接（幂等：已连则对账，不新建第二行） |
+| `GET` | `/api/v1/channels/telegram` | 读状态（同时查 `getWebhookInfo` 与本地行对账） |
+| `DELETE` | `/api/v1/channels/telegram` | 断开（`deleteWebhook` + 归档行） |
 
-| 位置 | 内容 |
-|---|---|
-| `lib/channels/telegram/envelope.ts` | 线上契约校验（`update_id` 是幂等键） |
-| `lib/channels/telegram/webhook.ts` | 常量时间比较 `X-Telegram-Bot-Api-Secret-Token` |
-| `lib/channels/telegram/ingest.ts` | 联系人/会话/消息落库，`update_id` 幂等 |
-| `lib/channels/telegram/adapter.ts` | 出站；私聊**不按电话寻址** |
-| `supabase/migrations/…0409_telegram_canal.sql` | CHECK 约束与 `telegram_bot_id` |
+都需要 **组织 admin** 的登录会话（cookie）。
 
----
+### 怎么跑
+
+登录 `/app` 后，在浏览器控制台里执行（同源，自动带 cookie）：
+
+```js
+// 连接
+await (await fetch("/api/v1/channels/telegram", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ display_name: "Telegram · 客服 bot" }),
+})).json()
+// → { already_connected, channel_id, webhook_url, pending_updates }
+
+// 状态
+await (await fetch("/api/v1/channels/telegram")).json()
+// → { connected, status, bot_id, webhook_url, pending_updates, last_error }
+```
+
+`connected: false` 但 `webhook_url` 有值，说明本地行在、Telegram 那边没注册（或注册了别的地址）——`last_error` 会给出 `getWebhookInfo` 的原文。再跑一次 `POST` 就会重新对齐。
+
+### 验证收到消息了
+
+手机给 bot 发一句话，然后查：
+
+```sql
+select c.channel, c.provider_conversation_id, m.external_id, m.body
+  from messages m
+  join conversations c on c.id = m.conversation_id
+ where c.channel = 'telegram'
+ order by m.created_at desc limit 5;
+```
+
+`external_id` 形如 `telegram:<bot>:<update_id>` —— 同一个 `update_id` 重投只会落一行。
+
+### 还没做的
+
+- **没有设置页的卡片**：目前只能调接口。界面在 `/app/connections`，加一张卡是下一步。
+- **群聊**：能力矩阵里是 `limited`，ingest 对群消息返回 `grupo_nao_suportado`。
+- **媒体**：文本以外的消息返回 `evento_sem_interesse`，不假装收到。
+
+设计细节见 [FORK-NOTES](./FORK-NOTES.md) 与 `lib/channels/telegram/`。
 
 ## 下一步
 
