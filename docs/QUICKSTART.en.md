@@ -211,7 +211,7 @@ Sign in to `/app`, then from the browser console (same origin, cookies included)
 await (await fetch("/api/v1/channels/telegram", {
   method: "POST",
   headers: { "content-type": "application/json" },
-  body: JSON.stringify({ display_name: "Telegram · support bot" }),
+  body: JSON.stringify({ nome_do_canal: "Telegram · support bot" }),
 })).json()
 // → { already_connected, channel_id, webhook_url, pending_updates }
 

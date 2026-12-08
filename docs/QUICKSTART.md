@@ -211,7 +211,7 @@ UPSTASH_REDIS_REST_TOKEN=xxxx
 await (await fetch("/api/v1/channels/telegram", {
   method: "POST",
   headers: { "content-type": "application/json" },
-  body: JSON.stringify({ display_name: "Telegram · 客服 bot" }),
+  body: JSON.stringify({ nome_do_canal: "Telegram · 客服 bot" }),
 })).json()
 // → { already_connected, channel_id, webhook_url, pending_updates }
 

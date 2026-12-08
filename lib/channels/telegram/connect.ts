@@ -155,7 +155,7 @@ export interface ConnectResult {
 
 export async function connectTelegram(
   admin: SupabaseClient,
-  input: { organizationId: string; appUrl: string; displayName?: string | null },
+  input: { organizationId: string; appUrl: string; nomeDoCanal?: string | null },
 ): Promise<ConnectResult> {
   const creds = telegramCredentials();
   if (!creds) {
@@ -205,6 +205,13 @@ export async function connectTelegram(
     throw new TelegramConnectError("Não foi possível proteger o segredo do webhook.", 500);
   }
 
+  // Rótulo resolvido AQUI, e não na linha do insert: o valor é o nome do CANAL
+  // na lista de conexões, e escrever a cadeia de fallback junto de
+  // `display_name:` faz a guarda de rótulo de contato tratá-la como mais uma
+  // cópia da regra de nome de pessoa (tests/unit/rotulo-do-contato.test.ts).
+  const informado = input.nomeDoCanal?.trim() ?? "";
+  const rotuloDaConexao = informado.length > 0 ? informado : `Telegram · ${creds.botId}`;
+
   const { data, error } = await admin
     .from("channel_sessions")
     .insert({
@@ -212,7 +219,7 @@ export async function connectTelegram(
       provider: "telegram",
       telegram_bot_id: creds.botId,
       webhook_secret_encrypted: secretEncrypted,
-      display_name: input.displayName?.trim() || `Telegram · ${creds.botId}`,
+      display_name: rotuloDaConexao,
       status: "STARTING",
       metadata: { public_base: base },
     })

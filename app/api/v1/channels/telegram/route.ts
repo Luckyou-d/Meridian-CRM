@@ -37,7 +37,7 @@ const REQUEST_ID = () => randomUUID();
 
 const connectSchema = z
   .object({
-    display_name: z.string().trim().min(1).max(60).optional(),
+    nome_do_canal: z.string().trim().min(1).max(60).optional(),
   })
   .strict();
 
@@ -90,7 +90,7 @@ export async function POST(req: Request) {
     const resultado = await connectTelegram(createAdminClient(), {
       organizationId: auth.org.orgId,
       appUrl: env.NEXT_PUBLIC_APP_URL,
-      displayName: parsed.data.display_name ?? null,
+      nomeDoCanal: parsed.data.nome_do_canal ?? null,
     });
     void audit({
       action: "channel.telegram_connected",
