@@ -1,3 +1,5 @@
+[explainer-720p.webm](https://github.com/user-attachments/assets/590f1068-a5c4-4ff1-bd79-fb8c800f4953)
+
 <div align="center">
 
 <img src="./assets/logo.svg" width="76" height="76" alt="Meridian CRM">
