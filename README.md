@@ -14,9 +14,9 @@
 
 ### 介绍视频
 
-<p align="center"><a href="./docs/media/explainer.mp4"><img src="./docs/media/video-poster.jpg" alt="Meridian CRM 讲解片：渠道能力契约 → 受控执行 → 评测门禁" width="1000" /></a></p>
+<p align="center"><a href="https://luckyou-d.github.io/Meridian-CRM/video.html"><img src="./docs/media/video-poster.jpg" alt="Meridian CRM 讲解片：渠道能力契约 → 受控执行 → 评测门禁" width="1000" /></a></p>
 
-<p align="center"><a href="./docs/media/explainer.mp4">▶ 观看产品介绍视频</a> · 58 秒 · 1080p · <a href="https://github.com/Luckyou-d/Meridian-CRM/raw/main/docs/media/explainer.mp4">下载</a></p>
+<p align="center"><a href="https://luckyou-d.github.io/Meridian-CRM/video.html">▶ 观看产品介绍视频</a> · 58 秒 · 1080p · <a href="https://github.com/Luckyou-d/Meridian-CRM/raw/main/docs/media/explainer.mp4">下载</a></p>
 
 ### 界面
 

@@ -12,6 +12,7 @@
 
 | 文档 | 语言 | 内容 |
 |---|---|---|
+| [产品介绍视频](./video.html) | — | 58 秒讲解片（1080p），渠道契约 → 受控执行 → 评测门禁 |
 | [QUICKSTART.md](./QUICKSTART.md) · [EN](./QUICKSTART.en.md) | 中文 / English | 15 分钟跑起来，8 个必填变量 |
 | [FORK-NOTES.md](./FORK-NOTES.md) | 中文 | 本 fork 保留了什么、删了什么、已知测试缺口与分类 |
 | [LANGUAGE.md](./LANGUAGE.md) | 中文 | 哪份文档是什么语言、为什么、翻译优先级 |
