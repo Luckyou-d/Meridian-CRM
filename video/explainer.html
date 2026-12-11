@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Meridian CRM — 讲解片</title>
+<style>
+  :root {
+    --ink: #0c0a09;
+    --ink-2: #14100d;
+    --cream: #fff7ed;
+    --muted: #b7a99b;
+    --accent: #f97316;
+    --accent-deep: #c2410c;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --bad: #fb7185;
+    --card: #fffaf5;
+    --card-ink: #1c1917;
+    --card-sub: #78716c;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; background: #000; overflow: hidden;
+    font-family: "Inter", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: var(--cream);
+  }
+  #viewport { position: fixed; inset: 0; background: #000; overflow: hidden; }
+  #stage {
+    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+    transform-origin: top left; overflow: hidden;
+    background:
+      radial-gradient(1000px 620px at 14% 6%, rgba(249, 115, 22, 0.20), transparent 62%),
+      radial-gradient(900px 560px at 88% 90%, rgba(194, 65, 12, 0.18), transparent 64%),
+      radial-gradient(760px 520px at 70% 40%, rgba(120, 70, 30, 0.20), transparent 68%),
+      linear-gradient(160deg, #0c0a09 0%, #16110d 48%, #0a0807 100%);
+  }
+  #stage::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 92% at 50% 44%, transparent 52%, rgba(0, 0, 0, 0.6) 100%);
+  }
+  .scene { position: absolute; inset: 0; padding: 82px 120px 96px; opacity: 0; }
+  .eyebrow {
+    font: 600 15px/1 "JetBrains Mono", ui-monospace, Consolas, monospace;
+    letter-spacing: 0.24em; text-transform: uppercase; color: rgba(214, 176, 140, 0.62);
+  }
+  .eyebrow b { color: var(--accent); font-weight: 600; }
+  .headline { margin: 20px 0 0; font-size: 62px; line-height: 1.08; letter-spacing: -0.02em; font-weight: 700; }
+  .subhead { margin-top: 14px; font-size: 25px; font-weight: 500; letter-spacing: 0.05em; color: #fdba74; }
+  .body { color: var(--muted); font-size: 19px; line-height: 1.7; }
+  .foot {
+    position: absolute; left: 120px; right: 120px; bottom: 52px;
+    display: flex; justify-content: space-between; gap: 24px;
+    font: 500 14px/1.4 "JetBrains Mono", ui-monospace, Consolas, monospace;
+    color: rgba(190, 160, 130, 0.5); letter-spacing: 0.05em;
+  }
+  .progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(255, 255, 255, 0.06); }
+  .progress > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #c2410c, #fb923c); }
+
+  .center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .mark { width: 116px; height: 116px; border-radius: 28px; display: grid; place-items: center;
+    background: #c2410c; box-shadow: 0 30px 90px rgba(194, 65, 12, 0.5); }
+  .mark svg { width: 116px; height: 116px; display: block; }
+  .brand { margin-top: 34px; font-size: 76px; font-weight: 700; letter-spacing: -0.03em; }
+  .tagline { margin-top: 16px; font-size: 26px; color: #fdba74; letter-spacing: 0.1em; }
+
+  /* ---------- generic nodes / wires ---------- */
+  .node {
+    position: absolute; padding: 14px 18px; border-radius: 14px;
+    background: rgba(28, 20, 15, 0.9);
+    border: 1px solid rgba(214, 148, 96, 0.34);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 220, 0.05);
+  }
+  .node .n-title { font-size: 19px; font-weight: 650; }
+  .node .n-sub { margin-top: 6px; font: 500 12px/1.5 "JetBrains Mono", monospace; color: rgba(214, 176, 140, 0.78); }
+  .node.accent { border-color: rgba(249, 115, 22, 0.9); box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.3), 0 22px 60px rgba(249, 115, 22, 0.24); }
+  .node.accent .n-title { color: #fdba74; }
+  svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  svg.wires path { fill: none; stroke: rgba(226, 160, 100, 0.5); stroke-width: 1.6; }
+
+  /* ---------- cards ---------- */
+  .card {
+    background: var(--card); color: var(--card-ink); border-radius: 16px;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6); overflow: hidden;
+  }
+  .card .card-head {
+    display: flex; align-items: center; gap: 10px; padding: 14px 18px;
+    border-bottom: 1px solid rgba(28, 25, 23, 0.08);
+    font-size: 15px; font-weight: 600; color: #57534e;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #d6d3d1; flex: none; }
+  .dot.g { background: #22c55e; }
+  .card .card-body { padding: 14px 18px; }
+  .row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 12px; border-radius: 9px;
+    font: 500 14px/1.35 "JetBrains Mono", monospace; color: #44403c;
+  }
+  .row + .row { margin-top: 4px; }
+  .row.hl { background: rgba(249, 115, 22, 0.12); color: #9a3412; }
+  .row .tag { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #f0ede9; color: #57534e; white-space: nowrap; }
+  .row .tag.g { background: rgba(34, 197, 94, 0.16); color: #15803d; }
+  .row .tag.a { background: rgba(251, 191, 36, 0.22); color: #92400e; }
+  .row .tag.r { background: rgba(251, 113, 133, 0.18); color: #9f1239; }
+  td.tag { display: inline-block; font: 500 12px/1.4 "JetBrains Mono", monospace; padding: 3px 9px; border-radius: 999px; background: #f0ede9; color: #57534e; }
+  td.tag.g { background: rgba(34, 197, 94, 0.16); color: #15803d; }
+  td.tag.a { background: rgba(251, 191, 36, 0.22); color: #92400e; }
+  td.tag.r { background: rgba(251, 113, 133, 0.18); color: #9f1239; }
+  table.matrix { width: 100%; border-collapse: collapse; font: 500 13px/1.4 "JetBrains Mono", monospace; }
+  table.matrix th { text-align: left; padding: 8px 10px; color: #a8a29e; font-weight: 500; font-size: 12px; letter-spacing: .04em; }
+  table.matrix td { padding: 9px 10px; border-top: 1px solid #efe9e1; color: #44403c; }
+  table.matrix tr.hl td { background: rgba(249, 115, 22, 0.09); color: #9a3412; }
+
+  .caption { position: absolute; font-size: 17px; color: var(--muted); line-height: 1.65; }
+  .shot { border-radius: 14px; overflow: hidden; box-shadow: 0 50px 110px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 226, 199, 0.14); }
+  .shot img { display: block; width: 100%; }
+  .chip {
+    position: absolute; padding: 9px 14px; border-radius: 10px; font: 500 13px/1.4 "JetBrains Mono", monospace;
+    background: rgba(12, 10, 9, 0.92); color: #fed7aa; border: 1px solid rgba(249, 115, 22, 0.5);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-top: 92px; }
+  .tile {
+    padding: 32px 30px 28px; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(41, 28, 20, 0.92), rgba(16, 12, 10, 0.94));
+    border: 1px solid rgba(214, 148, 96, 0.3);
+  }
+  .tile .num { font: 700 60px/1 "Inter", system-ui; letter-spacing: -0.03em; color: #fff7ed; }
+  .tile .num span { color: var(--accent); }
+  .tile .lbl { margin-top: 14px; font-size: 19px; font-weight: 600; }
+  .tile .sub { margin-top: 6px; font: 500 13px/1.5 "JetBrains Mono", monospace; color: rgba(214, 176, 140, 0.7); }
+  .pills { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pill {
+    padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(214, 148, 96, 0.32);
+    font: 500 15px/1 "JetBrains Mono", monospace; color: rgba(255, 232, 212, 0.86);
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+
+  <!-- 01 intro -->
+  <section class="scene" id="s1">
+    <div class="center">
+      <div>
+        <div class="mark" data-a="0.0">
+          <svg viewBox="0 0 216 216" aria-hidden="true">
+            <rect width="216" height="216" rx="48" fill="#c2410c"/>
+            <path d="M54 156V60l54 52 54-52v96" fill="none" stroke="#fff7ed" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="108" cy="88" r="8" fill="#fff7ed"/>
+          </svg>
+        </div>
+        <div class="brand" style="font-size:70px" data-a="0.14">Meridian CRM</div>
+        <div class="tagline" style="font-size:24px" data-a="0.3">面向跨境客户经营的 AI-native CRM</div>
+        <div class="body" style="margin-top:26px;font-size:20px;color:rgba(214,190,168,.78)" data-a="0.44">
+          渠道差异收敛为能力契约 · 行动受控 · 来源可核验
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 channel contract -->
+  <section class="scene" id="s2">
+    <div class="eyebrow" data-a="0">CAPABILITY <b>01</b> — CHANNEL CONTRACT</div>
+    <h1 class="headline" data-a="0.06">One contract, five channels</h1>
+    <div class="subhead" data-a="0.12">渠道差异只准出现在一个地方，上层只问「这个渠道允许什么」</div>
+
+    <div style="position:absolute;left:120px;top:300px;width:620px" data-a="0.18">
+      <div class="card">
+        <div class="card-head"><span class="dot" style="background:#f97316"></span>四个真实差异，不是四个 if</div>
+        <div class="card-body">
+          <div class="row"><span>消息窗口</span><span class="tag">自由 · 24h · 需模板重开</span></div>
+          <div class="row"><span>模板审批</span><span class="tag">有 · 无 · 自己不管理</span></div>
+          <div class="row"><span>封禁风险</span><span class="tag">平台封 · 客户封 · 只限流</span></div>
+          <div class="row"><span>身份标识</span><span class="tag">电话 · WABA id · chat id</span></div>
+        </div>
+      </div>
+      <div class="caption" style="position:static;margin-top:24px;font-size:18px">
+        同一套发送策略在一个渠道合规，换一个渠道会被拒、被限流，或者静默丢掉。
+      </div>
+    </div>
+
+    <div class="card" style="position:absolute;left:800px;top:300px;width:1000px" data-a="0.34">
+      <div class="card-head"><span class="dot g"></span>lib/channels/capabilities.ts · 能力矩阵（穷尽 Record）</div>
+      <div class="card-body" style="padding-top:4px">
+        <table class="matrix">
+          <tr><th>provider</th><th>窗口</th><th>模板</th><th>封禁</th><th>限速</th></tr>
+          <tr><td>waha</td><td><span class="tag g">自由</span></td><td><span class="tag">否</span></td><td><span class="tag r">是</span></td><td>自适应</td></tr>
+          <tr><td>meta_cloud</td><td><span class="tag a">24h</span></td><td><span class="tag a">需审批</span></td><td><span class="tag">否</span></td><td>6000ms</td></tr>
+          <tr><td>zernio</td><td><span class="tag a">24h</span></td><td><span class="tag a">需审批</span></td><td><span class="tag">否</span></td><td>6000ms</td></tr>
+          <tr><td>zernio_social</td><td><span class="tag a">24h</span></td><td><span class="tag">否</span></td><td><span class="tag">否</span></td><td>1000ms</td></tr>
+          <tr class="hl"><td>telegram</td><td><span class="tag g">自由</span></td><td><span class="tag">否</span></td><td><span class="tag">否</span></td><td>1000ms</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="caption" style="left:800px;top:628px;width:1000px" data-a="0.5">
+      Telegram 那行不像任何一行：没有 24 小时窗口、没有审批过的模板、没有封禁风险，仍然有限速。
+      <span style="color:#fdba74">矩阵是穷尽类型，漏一行编译不过。</span>
+    </div>
+
+    <div class="card" style="position:absolute;left:120px;top:700px;width:1680px;background:rgba(24,17,13,.92);color:#f5e7da;border:1px solid rgba(214,148,96,.3)" data-a="0.6">
+      <div class="card-body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div class="row" style="color:#e8d3c0;background:rgba(255,255,255,.05)"><span>8 个能力字段</span><span class="tag">窗口 · 模板 · 封禁 · 限速…</span></div>
+        <div class="row" style="color:#e8d3c0;background:rgba(255,255,255,.05)"><span>5 个消息渠道</span><span class="tag">含第一方 telegram</span></div>
+        <div class="row" style="color:#e8d3c0;background:rgba(255,255,255,.05)"><span>1 处穷尽矩阵</span><span class="tag">漏行编译失败</span></div>
+      </div>
+    </div>
+
+    <div class="foot"><span>lib/channels/capabilities.ts · docs/doctrine/restricao-de-canal.md</span><span>01 / 07</span></div>
+  </section>
+
+  <!-- 03 workbench -->
+  <section class="scene" id="s3">
+    <div class="eyebrow" data-a="0">CAPABILITY <b>02</b> — WORKBENCH</div>
+    <h1 class="headline" data-a="0.06">Task in, trace out</h1>
+    <div class="subhead" data-a="0.12">选定客户范围发起任务，看到的不是一段回复，是执行过程</div>
+
+    <div class="shot" style="position:absolute;left:120px;top:256px;width:1130px" data-a="0.2">
+      <img src="../docs/screenshots/demo-workbench-agent.png" alt="Agent 工作台" />
+    </div>
+
+    <div class="chip" style="left:152px;top:292px" data-a="0.46">受控行动 / 需审批</div>
+    <div class="chip" style="left:640px;top:872px" data-a="0.54">MISSION 外发护栏</div>
+
+    <div style="position:absolute;left:1310px;top:256px;width:490px" data-a="0.32">
+      <div class="card">
+        <div class="card-head"><span class="dot g"></span>同一时间线</div>
+        <div class="card-body">
+          <div class="row"><span>context_built</span><span class="tag">客户 · 知识 · 记忆</span></div>
+          <div class="row"><span>tool_called</span><span class="tag">只读</span></div>
+          <div class="row hl"><span>awaiting_confirmation</span><span class="tag a">等人批准</span></div>
+          <div class="row"><span>crm_state_changed</span><span class="tag g">事实变化</span></div>
+          <div class="row"><span>run_completed</span><span class="tag">可回放</span></div>
+        </div>
+      </div>
+      <div class="caption" style="position:static;margin-top:22px;font-size:17px;max-width:490px">
+        刷新后仍可续读；模型说的是什么、工具做了什么、CRM 变了什么，各占一行。
+      </div>
+    </div>
+
+    <div class="foot"><span>app/app/ai/workbench · lib/ai/agents/workbench-events.ts</span><span>02 / 07</span></div>
+  </section>
+
+  <!-- 04 controlled execution -->
+  <section class="scene" id="s4">
+    <div class="eyebrow" data-a="0">CAPABILITY <b>03</b> — CONTROLLED EXECUTION</div>
+    <h1 class="headline" data-a="0.06">Effects are declared, not inferred</h1>
+    <div class="subhead" data-a="0.12">工具按效果分级；外发由护栏执行，不由模型自由选择</div>
+
+    <div class="card" style="position:absolute;left:120px;top:286px;width:540px" data-a="0.18">
+      <div class="card-head"><span class="dot g"></span>read · 只读</div>
+      <div class="card-body">
+        <div class="row"><span>crm_get_lead</span><span class="tag g">自动执行</span></div>
+        <div class="row"><span>crm_search_contacts</span><span class="tag g">自动执行</span></div>
+        <div class="row"><span>crm_get_conversation_history</span><span class="tag g">自动执行</span></div>
+        <div class="row"><span>crm_search_knowledge</span><span class="tag g">自动执行</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="position:absolute;left:684px;top:286px;width:540px" data-a="0.28">
+      <div class="card-head"><span class="dot" style="background:#fbbf24"></span>reversible_write · 可逆</div>
+      <div class="card-body">
+        <div class="row hl"><span>crm_update_lead</span><span class="tag a">留字段差异</span></div>
+        <div class="row"><span>compensation_tool</span><span class="tag">同工具撤销</span></div>
+        <div class="row"><span>audit_log</span><span class="tag">突变即留痕</span></div>
+        <div class="row"><span>写入前</span><span class="tag">复核作用域</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="position:absolute;left:1248px;top:286px;width:552px" data-a="0.38">
+      <div class="card-head"><span class="dot" style="background:#fb7185"></span>external · 客户外发</div>
+      <div class="card-body">
+        <div class="row"><span>发送消息</span><span class="tag r">等批准</span></div>
+        <div class="row"><span>转人工</span><span class="tag r">等批准</span></div>
+        <div class="row"><span>未登记工具</span><span class="tag r">默认拒绝</span></div>
+        <div class="row"><span>批准结果</span><span class="tag g">回灌下一回合</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="position:absolute;left:120px;top:648px;width:1680px;background:rgba(24,17,13,.92);color:#f5e7da;border:1px solid rgba(214,148,96,.3)" data-a="0.5">
+      <div class="card-head" style="color:#e0c4ab;border-bottom-color:rgba(214,148,96,.2)">
+        <span class="dot" style="background:#f97316"></span>长任务被取消或崩溃之后
+      </div>
+      <div class="card-body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div class="row" style="color:#e8d3c0;background:rgba(255,255,255,.05)"><span>写 CRM 前</span><span class="tag">复核租约与运行状态</span></div>
+        <div class="row" style="color:#e8d3c0;background:rgba(255,255,255,.05)"><span>恢复分支</span><span class="tag">补观察 → 排下一任务</span></div>
+        <div class="row" style="color:#e8d3c0;background:rgba(255,255,255,.05)"><span>未知外发</span><span class="tag r">不重放</span></div>
+      </div>
+    </div>
+
+    <div class="foot"><span>lib/ai/agents/tool-effects.ts · workbench-job-lease.ts · workbench-send-decision-recovery.ts</span><span>03 / 07</span></div>
+  </section>
+
+  <!-- 05 adding a channel -->
+  <section class="scene" id="s5">
+    <div class="eyebrow" data-a="0">CAPABILITY <b>04</b> — CHANNEL ONBOARDING</div>
+    <h1 class="headline" data-a="0.06">Four places, or silent failure</h1>
+    <div class="subhead" data-a="0.12">加一个渠道不是加一个 if：漏一处，编译和单测都不报错</div>
+
+    <div style="position:absolute;left:120px;top:282px;width:900px" data-a="0.18">
+      <div class="card">
+        <div class="card-head"><span class="dot" style="background:#f97316"></span>新增渠道的四处契约</div>
+        <div class="card-body">
+          <div class="row"><span>① provider 联合类型</span><span class="tag">lib/channels/types.ts</span></div>
+          <div class="row hl"><span>② 能力声明</span><span class="tag a">穷尽 Record，缺行编译失败</span></div>
+          <div class="row"><span>③ 两处数据库 CHECK</span><span class="tag r">漏了 → 23514 静默失败</span></div>
+          <div class="row"><span>④ 目录 + webhook</span><span class="tag">验签 · 幂等键 · adapter</span></div>
+        </div>
+      </div>
+      <div class="caption" style="position:static;margin-top:24px;font-size:18px">
+        <span style="color:#fdba74">telegram 是这条路径的活样本：</span>同一份代码里，WAHA 用 HMAC 签消息体，
+        Telegram 不签体、只回一个 secret token 头。把「验签」抽象成一种做法，换来的是假的安全。
+      </div>
+
+      <div class="card" style="margin-top:24px;background:rgba(24,17,13,.92);color:#f5e7da;border:1px solid rgba(214,148,96,.3)">
+        <div class="card-head" style="color:#e0c4ab;border-bottom-color:rgba(214,148,96,.2)">
+          <span class="dot" style="background:#fb7185"></span>不变量把它钉住
+        </div>
+        <div class="card-body">
+          <div class="row" style="color:#e8d3c0"><span>数据库 CHECK ↔ 运行时目录</span><span class="tag">不变量比对</span></div>
+          <div class="row" style="color:#e8d3c0"><span>与合作方目录重名</span><span class="tag r">已移除，避免路由串台</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="position:absolute;left:1080px;top:282px;width:720px" data-a="0.34">
+      <div class="card-head"><span class="dot g"></span>telegram · Bot API（第一方）</div>
+      <div class="card-body">
+        <div class="row"><span>加一个成员</span><span class="tag a">tsc 报 6 处要表态</span></div>
+        <div class="row"><span>X-Telegram-Bot-Api-Secret-Token</span><span class="tag g">常量时间比对</span></div>
+        <div class="row"><span>未配置密钥</span><span class="tag r">直接 401</span></div>
+        <div class="row"><span>chat id</span><span class="tag">存不透明标识</span></div>
+        <div class="row"><span>电话索引</span><span class="tag g">不混入</span></div>
+        <div class="row"><span>幂等键</span><span class="tag">telegram:&lt;bot&gt;:&lt;update_id&gt;</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="position:absolute;left:1080px;top:648px;width:720px" data-a="0.6">
+      <div class="card-head"><span class="dot" style="background:#f97316"></span>两种验签，不能抽象成一种</div>
+      <div class="card-body">
+        <div class="row"><span>WAHA</span><span class="tag">HMAC-SHA512 · 签消息体</span></div>
+        <div class="row"><span>Telegram</span><span class="tag">secret token 头 · 不签体</span></div>
+        <div class="row hl"><span>复用同一套比较</span><span class="tag r">等于永不失败</span></div>
+      </div>
+    </div>
+
+    <div class="foot"><span>lib/channels/telegram/* · supabase/migrations/0409_telegram_canal.sql · tests/invariants</span><span>04 / 07</span></div>
+  </section>
+
+  <!-- 06 grounding + evals -->
+  <section class="scene" id="s6">
+    <div class="eyebrow" data-a="0">CAPABILITY <b>05</b> — GROUNDING &amp; EVALS</div>
+    <h1 class="headline" data-a="0.06">Receipts, then judges</h1>
+    <div class="subhead" data-a="0.12">SQL 是事实源，外部记忆只排序；先核对断言，再做语义评审</div>
+
+    <div style="position:absolute;left:120px;top:280px;width:800px" data-a="0.18">
+      <div class="node" style="position:static;width:100%">
+        <div class="n-title">① 已确认事实（SQL）</div>
+        <div class="n-sub">客户画像与承诺只认人工确认过的记录</div>
+      </div>
+      <div class="node" style="position:static;width:100%;margin-top:18px">
+        <div class="n-title">② 外部记忆（Mem0）</div>
+        <div class="n-sub">远端命中只调整顺序，不新增事实；不可用则回退本地</div>
+      </div>
+      <div class="node" style="position:static;width:100%;margin-top:18px">
+        <div class="n-title">③ 公司知识（WeKnora）</div>
+        <div class="n-sub">引用绑定页面版本，撤回或改版的依据停止展示</div>
+      </div>
+      <div class="caption" style="position:static;margin-top:22px;font-size:17px">
+        报告里的每条业务判断，都能回到某条记录、某条消息或某一版页面。
+      </div>
+    </div>
+
+    <div class="card" style="position:absolute;left:1000px;top:280px;width:800px" data-a="0.34">
+      <div class="card-head"><span class="dot g"></span>评测与门禁</div>
+      <div class="card-body">
+        <div class="row"><span>确定性检查</span><span class="tag g">字段与来源断言</span></div>
+        <div class="row"><span>语义 Judge</span><span class="tag">多维度独立评审</span></div>
+        <div class="row hl"><span>取更严格者</span><span class="tag a">引用未观察 ≠ 字段矛盾</span></div>
+        <div class="row"><span>旧评审复用</span><span class="tag">须匹配材料与版本</span></div>
+        <div class="row"><span>baseline.sql</span><span class="tag g">连跑两遍：全新 + 升级</span></div>
+        <div class="row"><span>Postgres</span><span class="tag">PG15 + PG17 双库门禁</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="position:absolute;left:120px;top:656px;width:1680px" data-a="0.52">
+      <div class="card-head"><span class="dot g"></span>报告里的每条判断，都要能落回一处</div>
+      <div class="card-body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div style="border:1px solid #efe9e1;border-radius:12px;padding:14px 18px">
+          <div style="font-size:14px;color:#78716c">商机阶段</div>
+          <div style="margin-top:6px;font-size:18px;font-weight:600">「在谈」属实</div>
+          <div style="margin-top:10px"><span class="tag g">crm_leads.stage</span></div>
+        </div>
+        <div style="border:1px solid #efe9e1;border-radius:12px;padding:14px 18px">
+          <div style="font-size:14px;color:#78716c">客户诉求</div>
+          <div style="margin-top:6px;font-size:18px;font-weight:600">30 天账期</div>
+          <div style="margin-top:10px"><span class="tag g">conversation#91</span></div>
+        </div>
+        <div style="border:1px solid #efe9e1;border-radius:12px;padding:14px 18px">
+          <div style="font-size:14px;color:#78716c">产品依据</div>
+          <div style="margin-top:6px;font-size:18px;font-weight:600">报价有效期至 11-30</div>
+          <div style="margin-top:10px"><span class="tag a">wiki v12</span> <span class="tag">改版需复核</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot"><span>lib/ai/integrations/{mem0,weknora}.ts · lib/ai/evals · .github/workflows/ci.yml</span><span>05 / 07</span></div>
+  </section>
+
+  <!-- 07 shots -->
+  <section class="scene" id="s7">
+    <div class="eyebrow" data-a="0">THE PRODUCT</div>
+    <h1 class="headline" data-a="0.06">Same data, three angles</h1>
+    <div class="subhead" data-a="0.12">评测口径 · 会话收件箱 · 销售漏斗，都落在同一份 CRM 事实之上</div>
+
+    <div style="position:absolute;left:120px;top:268px;width:900px">
+      <div class="shot" data-a="0.2"><img src="../docs/screenshots/demo-ontology-eval.png" alt="业务本体论与评测" /></div>
+      <div class="caption" style="position:static;margin-top:20px;font-size:17px" data-a="0.5">
+        业务本体论与评测：口径目录、双库门禁、评分维度都可见。
+      </div>
+      <div class="pills" style="margin-top:18px" data-a="0.62">
+        <span class="pill" style="font-size:14px;padding:8px 14px">44 题基准集</span>
+        <span class="pill" style="font-size:14px;padding:8px 14px">280 组双库不变式</span>
+        <span class="pill" style="font-size:14px;padding:8px 14px">7 维量化评分</span>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:1060px;top:268px;width:740px">
+      <div class="shot" data-a="0.32"><img src="../docs/screenshots/demo-inbox.png" alt="会话收件箱" /></div>
+      <div class="caption" style="position:static;margin-top:20px;font-size:17px" data-a="0.56">
+        会话收件箱：多渠道线程，人工接管与 AI 托管并存。
+      </div>
+    </div>
+
+    <div class="foot"><span>demo/ · https://meridian.harveydu.top（静态演示：虚构数据，不产生真实外发）</span><span>06 / 07</span></div>
+  </section>
+
+  <!-- 08 numbers -->
+  <section class="scene" id="s8">
+    <div class="eyebrow" data-a="0">ENGINEERING</div>
+    <h1 class="headline" data-a="0.06">Green means something</h1>
+    <div class="subhead" data-a="0.12">测试与不变量是改动这里的验收手段，缺口写在明面上</div>
+
+    <div class="tiles">
+      <div class="tile" data-a="0.18"><div class="num">8,741</div><div class="lbl">单元测试通过</div><div class="sub">884 个测试文件</div></div>
+      <div class="tile" data-a="0.26"><div class="num">341</div><div class="lbl">数据库迁移</div><div class="sub">baseline 可重放</div></div>
+      <div class="tile" data-a="0.34"><div class="num">19</div><div class="lbl">已知缺口</div><div class="sub">CI 显式排除，非隐藏</div></div>
+      <div class="tile" data-a="0.42"><div class="num">2</div><div class="lbl">Postgres 大版本</div><div class="sub">PG15 地板 + PG17</div></div>
+    </div>
+
+    <div class="card" style="position:absolute;left:120px;top:620px;width:1360px;background:rgba(24,17,13,.9);color:#f5e7da;border:1px solid rgba(214,148,96,.3)" data-a="0.5">
+      <div class="card-head" style="color:#e0c4ab;border-bottom-color:rgba(214,148,96,.2)">
+        <span class="dot" style="background:#f97316"></span>每个红都要有名字：分类、原因、守卫测试
+      </div>
+      <div class="card-body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div class="row" style="color:#e6cfbc;background:rgba(255,255,255,.05)"><span>fork-known-gaps.json</span><span class="tag">清单是数据文件</span></div>
+        <div class="row" style="color:#e6cfbc;background:rgba(255,255,255,.05)"><span>条目必须写进文档</span><span class="tag">守卫测试</span></div>
+        <div class="row" style="color:#e6cfbc;background:rgba(255,255,255,.05)"><span>本地跑全量</span><span class="tag">CI 才排除</span></div>
+      </div>
+    </div>
+
+    <div class="pills" style="position:absolute;left:120px;top:812px" data-a="0.58">
+      <span class="pill">Next.js</span><span class="pill">TypeScript</span><span class="pill">Supabase</span>
+      <span class="pill">Pi Agent Core</span><span class="pill">MCP</span><span class="pill">Vitest</span><span class="pill">Playwright</span>
+    </div>
+
+    <div class="foot"><span>数字取自 docs/FORK-NOTES.md（本机实测），随版本变化需重测</span><span>07 / 07</span></div>
+  </section>
+
+  <!-- 09 outro -->
+  <section class="scene" id="s9">
+    <div class="center">
+      <div>
+        <div class="mark" data-a="0">
+          <svg viewBox="0 0 216 216" aria-hidden="true">
+            <rect width="216" height="216" rx="48" fill="#c2410c"/>
+            <path d="M54 156V60l54 52 54-52v96" fill="none" stroke="#fff7ed" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="108" cy="88" r="8" fill="#fff7ed"/>
+          </svg>
+        </div>
+        <div class="brand" style="font-size:68px" data-a="0.12">Meridian CRM</div>
+        <div class="tagline" style="font-size:24px" data-a="0.24">Agents that show their work</div>
+        <div class="body" style="margin-top:24px;font-size:22px;color:rgba(214,190,168,.8)" data-a="0.36">
+          meridian.harveydu.top
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="progress"><i id="bar"></i></div>
+</div>
+</div>
+
+<script>
+  const TIMELINE = [
+    { id: "s1", from: 0.0, to: 3.6 },
+    { id: "s2", from: 3.6, to: 11.2 },
+    { id: "s3", from: 11.2, to: 18.4 },
+    { id: "s4", from: 18.4, to: 25.6 },
+    { id: "s5", from: 25.6, to: 33.4 },
+    { id: "s6", from: 33.4, to: 40.6 },
+    { id: "s7", from: 40.6, to: 47.0 },
+    { id: "s8", from: 47.0, to: 53.4 },
+    { id: "s9", from: 53.4, to: 58.0 },
+  ];
+  const DURATION = TIMELINE[TIMELINE.length - 1].to;
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = (p) => 1 - Math.pow(1 - clamp(p), 3);
+  const appear = (el, p) => {
+    const e = ease(p);
+    el.style.opacity = e;
+    el.style.transform = `translateY(${(1 - e) * 18}px)`;
+  };
+
+  const stage = document.getElementById("stage");
+  const bar = document.getElementById("bar");
+  const scenes = TIMELINE.map((s) => ({ ...s, el: document.getElementById(s.id) }));
+
+  function drawWires(sceneEl, p) {
+    sceneEl.querySelectorAll("svg.wires path.flow").forEach((path, i) => {
+      const len = path.getTotalLength ? path.getTotalLength() : 600;
+      const local = clamp((p - 0.12 - i * 0.04) / 0.4);
+      path.style.strokeDasharray = `${len} ${len}`;
+      path.style.strokeDashoffset = String(len * (1 - ease(local)));
+    });
+  }
+
+  function render(t) {
+    bar.style.width = `${clamp(t / DURATION) * 100}%`;
+    for (const s of scenes) {
+      const active = t >= s.from && t < s.to;
+      s.el.style.opacity = active ? 1 : 0;
+      if (!active) continue;
+      const local = t - s.from;
+      s.el.style.opacity = clamp((s.to - t) / 0.45);
+      s.el.querySelectorAll("[data-a]").forEach((el) => {
+        appear(el, (local - parseFloat(el.dataset.a)) / 0.55);
+      });
+      if (s.id === "s2") drawWires(s.el, local / (s.to - s.from));
+    }
+  }
+
+  function fit() {
+    const k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = `scale(${k})`;
+    stage.style.left = `${(window.innerWidth - 1920 * k) / 2}px`;
+    stage.style.top = `${(window.innerHeight - 1080 * k) / 2}px`;
+  }
+  window.addEventListener("resize", fit);
+  fit();
+
+  window.__meta = { duration: DURATION, scenes: TIMELINE };
+  window.seek = (t) => { render(Math.max(0, Math.min(t, DURATION))); return true; };
+
+  const params = new URLSearchParams(location.search);
+  render(params.has("t") ? Number(params.get("t")) : 0);
+  if (!params.has("t") && !params.has("render")) {
+    const start = performance.now();
+    const loop = () => {
+      render(((performance.now() - start) / 1000) % DURATION);
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
+</script>
+</body>
+</html>

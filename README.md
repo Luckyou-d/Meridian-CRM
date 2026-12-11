@@ -1,5 +1,3 @@
-[explainer-720p.webm](https://github.com/user-attachments/assets/590f1068-a5c4-4ff1-bd79-fb8c800f4953)
-
 <div align="center">
 
 <img src="./assets/logo.svg" width="76" height="76" alt="Meridian CRM">
@@ -13,6 +11,14 @@
 </div>
 
 ---
+
+### 介绍视频
+
+<p align="center"><a href="./docs/media/explainer.mp4"><img src="./docs/media/video-poster.jpg" alt="Meridian CRM 讲解片：渠道能力契约 → 受控执行 → 评测门禁" width="1000" /></a></p>
+
+<p align="center"><a href="./docs/media/explainer.mp4">▶ 观看产品介绍视频</a> · 58 秒 · 1080p · <a href="https://github.com/Luckyou-d/Meridian-CRM/raw/main/docs/media/explainer.mp4">下载</a></p>
+
+### 界面
 
 ![工作台：客户与线索](./docs/screenshots/demo-workbench.png)
 

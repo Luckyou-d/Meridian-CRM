@@ -12,6 +12,12 @@
 
 ---
 
+### Intro video
+
+<p align="center"><a href="./docs/media/explainer.mp4"><img src="./docs/media/video-poster.jpg" alt="Meridian CRM explainer: channel capability contract, controlled execution, evaluation gates" width="1000" /></a></p>
+
+<p align="center"><a href="./docs/media/explainer.mp4">▶ Watch the product intro</a> · 58s · 1080p · <a href="https://github.com/Luckyou-d/Meridian-CRM/raw/main/docs/media/explainer.mp4">Download</a></p>
+
 ![Contact list](./docs/screenshots/demo-workbench.png)
 
 <p align="center"><sub><b>Customers and leads</b> · reach channels, linked opportunity, AI state and items awaiting confirmation, in one table (<a href="https://meridian.harveydu.top">live demo</a>)</sub></p>

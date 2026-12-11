@@ -193,3 +193,6 @@ __pycache__/
 # demo deployment artifacts
 .wrangler/
 .vercel/
+
+# 个人求职材料：只留在本地
+resume/
