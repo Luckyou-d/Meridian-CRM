@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meridian CRM · 产品介绍视频（58 秒）</title>
+<meta name="description" content="Meridian CRM 58 秒讲解片：渠道能力契约、受控执行、接入新渠道的四处契约、依据分层与评测门禁。" />
+<style>
+  :root { --ink: #0c0a09; --cream: #fff7ed; --muted: #b7a99b; --accent: #f97316; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background:
+      radial-gradient(1000px 620px at 14% 6%, rgba(249, 115, 22, 0.18), transparent 62%),
+      radial-gradient(900px 560px at 88% 92%, rgba(194, 65, 12, 0.16), transparent 64%),
+      linear-gradient(160deg, #0c0a09 0%, #16110d 48%, #0a0807 100%);
+    color: var(--cream);
+    font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 40px 20px 56px;
+  }
+  header { width: min(1080px, 100%); display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  header svg { flex: none; }
+  header h1 { font-size: 20px; margin: 0; font-weight: 650; letter-spacing: 0.01em; }
+  header .meta { margin-left: auto; font: 500 13px/1 "JetBrains Mono", ui-monospace, monospace; color: var(--muted); }
+  .frame {
+    width: min(1080px, 100%); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 226, 199, 0.12);
+    background: #000;
+  }
+  video { display: block; width: 100%; height: auto; }
+  footer {
+    width: min(1080px, 100%); margin-top: 20px; display: flex; gap: 18px; flex-wrap: wrap;
+    font-size: 14px; color: var(--muted);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .note { margin-left: auto; }
+  @media (max-width: 640px) { header .meta { display: none; } .note { margin-left: 0; } }
+</style>
+</head>
+<body>
+  <header>
+    <svg width="40" height="40" viewBox="0 0 216 216" aria-hidden="true" style="border-radius:11px;flex:none">
+      <rect width="216" height="216" rx="48" fill="#c2410c" />
+      <path d="M54 156V60l54 52 54-52v96" fill="none" stroke="#fff7ed" stroke-width="24"
+            stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="108" cy="88" r="8" fill="#fff7ed" />
+    </svg>
+    <h1>Meridian CRM · 产品介绍视频</h1>
+    <span class="meta">58s · 1080p</span>
+  </header>
+
+  <div class="frame">
+    <video
+      id="player"
+      src="./media/explainer.mp4"
+      poster="./media/video-poster.jpg"
+      controls
+      playsinline
+      preload="metadata"
+    ></video>
+  </div>
+
+  <footer>
+    <a href="./media/explainer.mp4" download>下载原片</a>
+    <a href="https://meridian.harveydu.top">在线演示</a>
+    <a href="https://github.com/Luckyou-d/Meridian-CRM">仓库</a>
+    <span class="note">渠道能力契约 → 受控执行 → 接入新渠道的四处契约 → 依据分层与评测门禁</span>
+  </footer>
+</body>
+</html>
