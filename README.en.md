@@ -24,9 +24,6 @@
 
 ### Screens
 
-<details>
-<summary><b>More screenshots (8: workbench, ontology and evaluation, memory, inbox, funnel, overview, radar, mobile)</b></summary>
-
 | **Agent workbench**: controlled action / needs approval, MISSION outbound guard, scenarios launched from cards | **Ontology and evaluation**: metric catalogue, dual-database PG15+PG17 gate, seven scores |
 |---|---|
 | ![Agent workbench](./docs/screenshots/demo-workbench-agent.png) | ![Ontology and evaluation](./docs/screenshots/demo-ontology-eval.png) |
@@ -39,11 +36,12 @@
 |---|---|
 | ![Sales funnel](./docs/screenshots/demo-funnel.png) | ![Overview](./docs/screenshots/demo-overview.png) |
 
-| **Stall radar**: who should have followed up but did not | **Mobile inbox**: the same data on a narrow screen |
+| **Stalled-risk radar**: who should have been followed up and was not | **Mobile inbox**: the same data, narrow screen |
 |---|---|
-| ![Stall radar](./docs/screenshots/demo-radar.png) | ![Mobile inbox](./docs/screenshots/demo-mobile.png) |
+| ![Stalled-risk radar](./docs/screenshots/demo-radar.png) | ![Mobile inbox](./docs/screenshots/demo-mobile.png) |
 
-**Architecture tour** (the page the demo opens with)
+<details>
+<summary><b>Architecture tour (the screen the demo opens with)</b></summary>
 
 ![Architecture tour](./docs/screenshots/demo-architecture.png)
 

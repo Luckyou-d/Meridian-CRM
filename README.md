@@ -24,9 +24,6 @@
 
 <p align="center"><sub><b>客户与线索</b> · 触达渠道、关联商机、AI 状态与待人工确认项，在同一张表里（<a href="https://meridian.harveydu.top">在线演示</a>）</sub></p>
 
-<details>
-<summary><b>更多界面截图（8 张：工作台、本体论与评测、记忆、收件箱、漏斗、看板、雷达、移动端）</b></summary>
-
 | **Agent 工作台**：受控行动 / 需审批 / MISSION 外发护栏，场景卡片直接发起 | **业务本体论与评测**：口径目录、双库 PG15+PG17 门禁、七维评分 |
 |---|---|
 | ![Agent 工作台](./docs/screenshots/demo-workbench-agent.png) | ![业务本体论与评测](./docs/screenshots/demo-ontology-eval.png) |
@@ -43,7 +40,8 @@
 |---|---|
 | ![停滞风险雷达](./docs/screenshots/demo-radar.png) | ![移动端会话收件箱](./docs/screenshots/demo-mobile.png) |
 
-**架构导览**（演示开屏的那一页）
+<details>
+<summary><b>架构导览（演示开屏的那一页）</b></summary>
 
 ![架构导览](./docs/screenshots/demo-architecture.png)
 
