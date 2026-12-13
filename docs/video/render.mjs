@@ -6,13 +6,13 @@
  * ffmpeg 编码，得到与帧率、机器负载无关的稳定画面。
  *
  * 用法：
- *   node video/render.mjs                      # 1920x1080 @30fps 全片
- *   node video/render.mjs --preview            # 只渲染前 10 秒，快速校验
- *   node video/render.mjs --scale 0.5          # 960x540，快一倍
- *   node video/render.mjs --fps 25 --out out/x.webm
- *   node video/render.mjs --scale 0.6667 --bitrate 1.1M   # 720p，体积压到 10MB 内便于上传
- *   node video/render.mjs --quality 98 --crf 20            # 1080p H.264（默认，清晰度优先）
- *   node video/render.mjs --codec vp8 --bitrate 1.25M      # 只有 vp8 时的退路
+ *   node docs/video/render.mjs                      # 1920x1080 @30fps 全片
+ *   node docs/video/render.mjs --preview            # 只渲染前 10 秒，快速校验
+ *   node docs/video/render.mjs --scale 0.5          # 960x540，快一倍
+ *   node docs/video/render.mjs --fps 25 --out out/x.webm
+ *   node docs/video/render.mjs --scale 0.6667 --bitrate 1.1M   # 720p，体积压到 10MB 内便于上传
+ *   node docs/video/render.mjs --quality 98 --crf 20            # 1080p H.264（默认，清晰度优先）
+ *   node docs/video/render.mjs --codec vp8 --bitrate 1.25M      # 只有 vp8 时的退路
  *
  * 依赖：本机 Chrome（或设 CHROME_PATH），以及带 libvpx 的 ffmpeg（或设 FFMPEG）。
  * 找不到 ffmpeg 时会退化为只导出 PNG 帧序列。

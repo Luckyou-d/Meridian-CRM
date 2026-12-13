@@ -1,8 +1,8 @@
 /**
  * 从讲解片里截一张封面图（JPEG），用于 README 的链接封面。
  *
- *   node video/poster.mjs                          # 默认第 44 秒，写入 docs/media/video-poster.jpg
- *   node video/poster.mjs --t 30 --out some.jpg
+ *   node docs/video/poster.mjs                          # 默认第 44 秒，写入 docs/media/video-poster.jpg
+ *   node docs/video/poster.mjs --t 30 --out some.jpg
  *
  * 与 render.mjs 一样走 CDP：页面定格在某一秒后截图，因此封面和成片必然一致。
  */
@@ -20,7 +20,7 @@ const flag = (name, fallback) => {
 
 const T = Number(flag("t", 44));
 const Q = Number(flag("quality", 92));
-const OUT = flag("out", path.join(here, "..", "docs", "media", "video-poster.jpg"));
+const OUT = flag("out", path.join(here, "..", "media", "video-poster.jpg"));
 const PORT = 9421;
 
 const CHROME = [

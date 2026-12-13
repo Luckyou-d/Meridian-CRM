@@ -16,23 +16,23 @@ README 的「介绍视频」是**封面图 → mp4 文件页**的结构：点开
 
 ```bash
 # 1080p H.264（默认；需要完整 ffmpeg，带 libx264）
-node video/render.mjs
-node video/render.mjs --crf 18 --quality 98        # 更高画质，体积换清晰度
+node docs/video/render.mjs
+node docs/video/render.mjs --crf 18 --quality 98        # 更高画质，体积换清晰度
 
 # 只有 Playwright 自带的残缺 ffmpeg 时（仅 VP8/WebM）
-node video/render.mjs --codec vp8 --scale 0.6667 --bitrate 1.25M
+node docs/video/render.mjs --codec vp8 --scale 0.6667 --bitrate 1.25M
 
 # 封面
-node video/poster.mjs                              # 第 44 秒，JPEG q92
-node video/poster.mjs --t 30 --quality 95 --out /tmp/p.jpg
+node docs/video/poster.mjs                              # 第 44 秒，JPEG q92
+node docs/video/poster.mjs --t 30 --quality 95 --out /tmp/p.jpg
 
 # 换完记得同步到 docs/media
-cp video/out/explainer.mp4 docs/media/explainer.mp4
+cp docs/video/out/explainer.mp4 docs/media/explainer.mp4
 ```
 
 当前机器已通过 winget 装了完整 ffmpeg：
 `C:\Users\<你>\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_*\ffmpeg-9.1-full_build\bin\ffmpeg.exe`。
-`render.mjs` 会自动在 PATH 或 Playwright 缓存里找 ffmpeg；找不到时用 `FFMPEG=<路径> node video/render.mjs`。
+`render.mjs` 会自动在 PATH 或 Playwright 缓存里找 ffmpeg；找不到时用 `FFMPEG=<路径> node docs/video/render.mjs`。
 
 ## 想内嵌播放（不用点开文件页）
 
@@ -55,4 +55,4 @@ GitHub 会过滤 `<video>` 标签，唯一的内嵌方式是**附件**：
 
 - 画面里的数字（8,741 / 341 / 19）来自 `docs/FORK-NOTES.md` 的实测，改这些数字时同步重渲。
 - 片尾指向 `meridian.harveydu.top`，域名或部署位置变化时改 `explainer.html` 最后一屏。
-- `docs/screenshots/` 是唯一截图来源，`video/explainer.html` 直接引用它，不要复制第二份。
+- `docs/screenshots/` 是唯一截图来源，`docs/video/explainer.html` 直接引用它，不要复制第二份。

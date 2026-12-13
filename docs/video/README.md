@@ -22,16 +22,16 @@
 
 ```bash
 # 预览：半分辨率、可选起止时间，几秒出片
-node video/render.mjs --from 3.6 --to 11.2 --scale 0.5 --fps 8 --out video/out/s2.mp4
+node docs/video/render.mjs --from 3.6 --to 11.2 --scale 0.5 --fps 8 --out docs/video/out/s2.mp4
 
 # 全片（1920x1080 H.264 CRF 20，约 5 MB）
-node video/render.mjs
+node docs/video/render.mjs
 
 # 只渲某几段（剪辑或替换单屏时用）
-node video/render.mjs --from 25.6 --to 33.4 --out video/out/s5.mp4
+node docs/video/render.mjs --from 25.6 --to 33.4 --out docs/video/out/s5.mp4
 
 # 只有 Playwright 自带 ffmpeg 时的退路：VP8/WebM
-node video/render.mjs --codec vp8 --scale 0.6667 --bitrate 1.25M
+node docs/video/render.mjs --codec vp8 --scale 0.6667 --bitrate 1.25M
 ```
 
 依赖：
@@ -44,7 +44,7 @@ node video/render.mjs --codec vp8 --scale 0.6667 --bitrate 1.25M
 
 ## 校对单帧
 
-浏览器直接打开 `video/explainer.html?t=30` 即定格在第 30 秒。不加 `?t=` 时循环播放，
+浏览器直接打开 `docs/video/explainer.html?t=30` 即定格在第 30 秒。不加 `?t=` 时循环播放，
 方便当面过一遍。
 
 ## 加旁白与字幕
@@ -65,10 +65,10 @@ node video/render.mjs --codec vp8 --scale 0.6667 --bitrate 1.25M
 
 `out/` 不入 Git；成片 `docs/media/explainer.mp4` 入库（约 5 MB，1080p），
 README 用「封面 → 文件页」的方式展示，做法照 `ydflow/Trail`。
-体积限制、内嵌附件方案和 LFS 的取舍写在 [`docs/media/README.md`](../docs/media/README.md)。
+体积限制、内嵌附件方案和 LFS 的取舍写在 [`docs/media/README.md`](../media/README.md)。
 
 ```bash
-node video/render.mjs            # 成片 → video/out/explainer.mp4
-node video/poster.mjs            # 封面 → docs/media/video-poster.jpg
-cp video/out/explainer.mp4 docs/media/explainer.mp4
+node docs/video/render.mjs            # 成片 → docs/video/out/explainer.mp4
+node docs/video/poster.mjs            # 封面 → docs/media/video-poster.jpg
+cp docs/video/out/explainer.mp4 docs/media/explainer.mp4
 ```
